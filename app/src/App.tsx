@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { modesOf, resolve, type Manner } from '@netsuicon/core';
-import { ConnectHelp, Header } from './components/Header';
+import { ConnectHelp } from './components/ConnectHelp';
+import { Header } from './components/Header';
 import { IconList } from './components/IconList';
 import { IconPanel } from './components/IconPanel';
 import { PackPanel } from './components/PackPanel';

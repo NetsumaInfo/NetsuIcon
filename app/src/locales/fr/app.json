@@ -10,6 +10,17 @@
     "open": "Relier un agent",
     "close": "Fermer",
     "body": "Les icônes se créent en parlant à l'agent de votre éditeur de code. Reliez-le à NetsuIcon avec cette commande.",
+    "mode": "Mode de connexion",
+    "modes": {
+      "tools": "Outils",
+      "code": "Code",
+      "both": "Les deux"
+    },
+    "hints": {
+      "tools": "Un outil par action. Convient à tous les modèles.",
+      "code": "L'agent écrit de courts scripts isolés qui enchaînent les actions et ne lui renvoient que le résultat. Plus économe pour le travail en série, avec un bon modèle. Autoriser « netsu_code » autorise toutes les actions.",
+      "both": "Deux serveurs : l'agent choisit selon la tâche."
+    },
     "ask": "Puis demandez-lui, par exemple : « crée une icône de cloche qui sonne au survol ».",
     "folder": "Dossier des icônes : {{dir}}"
   },

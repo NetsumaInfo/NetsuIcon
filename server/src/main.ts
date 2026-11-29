@@ -4,6 +4,8 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { IconError } from '@netsuicon/core';
+import { codeEndpoint } from './codeMode';
+import { GUIDE } from './guide';
 import { Library } from './library';
 import { Store } from './store';
 import { buildServer } from './tools';
@@ -40,12 +42,18 @@ async function body(req: IncomingMessage): Promise<unknown> {
   return raw === '' ? undefined : JSON.parse(raw);
 }
 
+const runCode = codeEndpoint({ label: 'NetsuIcon', guide: GUIDE, build: () => buildServer(store, library) });
+
+/** Whether the request is one the MCP endpoints take. Any other is answered here. */
+function isPost(req: IncomingMessage, res: ServerResponse): boolean {
+  if (req.method === 'POST') return true;
+  json(res, 405, { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed.' }, id: null });
+  return false;
+}
+
 /** Stateless: each request gets its own server and transport, so there is no session to lose. */
 async function mcp(req: IncomingMessage, res: ServerResponse): Promise<void> {
-  if (req.method !== 'POST') {
-    json(res, 405, { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed.' }, id: null });
-    return;
-  }
+  if (!isPost(req, res)) return;
   const server = buildServer(store, library);
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   res.on('close', () => {
@@ -54,6 +62,11 @@ async function mcp(req: IncomingMessage, res: ServerResponse): Promise<void> {
   });
   await server.connect(transport);
   await transport.handleRequest(req, res, await body(req));
+}
+
+/** The same tools, called by scripts: see codeMode.ts. */
+async function mcpCode(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (isPost(req, res)) await runCode(req, res, await body(req));
 }
 
 /** Tells the app, as server-sent events, that the folder changed, and every 5 s that the server is still there. */
@@ -91,6 +104,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   }
   const url = (req.url ?? '/').split('?')[0];
   if (url === '/mcp') await mcp(req, res);
+  else if (url === '/mcp-code') await mcpCode(req, res);
   else if (url === '/api/icons' && req.method === 'GET') json(res, 200, listing());
   else if (url === '/api/events' && req.method === 'GET') events(req, res);
   else if (url === '/api/language' && req.method === 'POST') await language(req, res);

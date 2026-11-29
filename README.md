@@ -31,6 +31,12 @@ The app opens on `http://localhost:1440`. The server listens on `127.0.0.1:6210`
 claude mcp add --transport http netsuicon http://127.0.0.1:6210/mcp
 ```
 
+There is also a **code mode**, for an agent whose model writes code well. Instead of every tool, it gets two: one to look up the tools, one to run short scripts that call them. A script runs in a sandbox without files or network, and only its result reaches the agent, which saves tokens on repeated work. Allowing `netsu_code` allows every action the tools can do. Link it instead of the first one:
+
+```bash
+claude mcp add --transport http netsuicon-code http://127.0.0.1:6210/mcp-code
+```
+
 Any agent that speaks MCP over HTTP connects the same way. Then ask, for instance:
 
 - "make a bell icon that rings on hover";

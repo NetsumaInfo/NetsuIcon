@@ -7,7 +7,7 @@ An app to make animated icons with an AI agent: small interface icons (hover, cl
 ## Status (2026-10-15, first slice, packs, reactions, switches, two manners, interface redone, application icons)
 
 - `core/`: the icon document, the operations, sampling, and three outputs (still SVG, animated SVG with CSS keyframes, React component on `motion/react`). Packs: shared style, palette and motion, `resolve` (what an icon inherits), `lint` (where it departs), `sheet` (all icons in one picture), `exportPage` (a pack alive on one HTML page). An icon reacts to the pointer (a `hover` clip) and to a press: an action has a `click` clip and comes back to rest, a switch has an `on` clip, stays in its other state and goes back at the next press (`core/src/clips.ts`). A clip may belong to one of two manners, `subtle` or `expressive`; an icon can carry both and an export writes one. A pack limits hover and press separately, in each manner. An icon may be one mode of another (`variant`: same button, another insertion or export mode, `core/src/variants.ts`); the stage shows the modes of a button side by side. Unit tested.
-- `server/`: local HTTP server. `/mcp` is the MCP endpoint (stateless streamable HTTP) for the agent of an IDE; `/api/icons` and `/api/events` feed the app. Icons are files in `icons/`; a pack is a sub-folder with a `pack.json`.
+- `server/`: local HTTP server. `/mcp-code` is code mode: the same tools, called by the agent's scripts (`server/src/codeMode.ts`). `/mcp` is the MCP endpoint (stateless streamable HTTP) for the agent of an IDE; `/api/icons` and `/api/events` feed the app. Icons are files in `icons/`; a pack is a sub-folder with a `pack.json`.
 - `app/`: web front (Vite, React, Tailwind v4). Read only. Three columns: the list (packs, icons, a filter by name), the middle (the sheet of a pack, or the stage of one icon: live, one clip replayed, a scrubber, two backgrounds, real sizes), the panel (for an icon, tabs: animations, shapes, code; for a pack: rules, harmony). The choice is in the address (`#/courrier/send`). One manner for the whole window. An icon answers the pointer and plays its click clip whole.
 - The method for animating an icon after how the thing it draws works is a skill, `netsu-icon-motion`, in `skills/`. `server/src/guide.ts` holds the format; the skill holds the method. The NetsuSkills repository publishes a copy.
 - `docs/images/`: the pictures of the README. The animated ones are written by `server/scripts/readme.ts` from the icons (`demo` in core makes an icon play by itself in a loop), and `logo.svg` from `mascot/netsuicon-app-icon.svg`, without its background and cut to its visible pixels; the two screenshots are taken by hand.
@@ -36,6 +36,8 @@ mascot/        # the mascot of the Netsu icons, the icon of this app (hand-writt
 docs/          # STATUS.md, images/
 .github/       # issue and pull request templates, CI (types, locales, tests)
 ```
+
+`server/code/`, `server/src/codeMode.ts` and its test are copied from the NetsuGate repository (its `sync.js`): change them there, never here. They follow its limits of length. They are under this repository's license here.
 
 ## Commands
 

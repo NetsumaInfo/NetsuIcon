@@ -143,6 +143,11 @@ Asked: use `kaankiziltug/logo-design-skill` (MIT) to improve how application ico
 - Judged in the real Windows taskbar, with the `netsu-taskbar-preview` skill (NetsuSkills), by the maintainer.
 - Not verified: `proof` and Android's safe circle on these two (the symbols are cut by the frame on purpose); a rebuilt app. The website of NetsuRush and the Discord assets still have the old icon.
 
+### Code mode (2026-11-29)
+
+- A second MCP endpoint, `/mcp-code`, beside `/mcp`. The agent gets two tools, one to look up the tools and one to run scripts that call them. The code comes from NetsuGate and is under this repository's license here. It keeps `/mcp`'s rule: each request gets its own server and transport. The session id only finds what an agent's scripts keep. After a restart the same id still works, with nothing kept.
+- The "Link an agent" panel gives the command for the tools, code mode or both.
+
 ## 3. Done and verified (2026-10-07)
 
 - `core`: 57 tests pass (operations, errors, sampling, CSS export, React export, page, packs, harmony, sheet, path length, switches, `trim`, manners, `hold`, icon type, self-playing icon).
@@ -227,6 +232,12 @@ Four flaws found along the way, fixed:
 - Routing: shown only the five skill descriptions, a subagent sent 10 sentences out of 10 to the right skill or to none.
 - Exports: `file` recognises the `.icns` and both `.ico` (7 and 3 PNG pictures). The README logo, now cut as a platform cuts it, rendered and looked at.
 - The guide grew from 9,396 characters to 10,191 (+8%): the APPLICATION ICONS section and `fillRule`. The new skill loads 136 + 85 lines, the reference only at the first build.
+
+### Code mode: trials (2026-11-29)
+
+- Verified on 2026-11-29: the tests; and on the real server, on its own port with a copy of a pack: the guide whole, a picture shown, and what a script stores found by the next one. A foreign `Host` or `Origin` gets 403.
+- A real Claude Code (Sonnet 5.5, tools loaded on demand, one run each) made every hover clip of a 38-icon pack 100 ms longer, on a copy. All 38 were right and nothing else changed. `/mcp`: 41 calls, 0.158 $. `/mcp-code`: 4 calls, 0.060 $. Calls leave out `ToolSearch`.
+- The panel was looked at in English, in its three modes except "Code". Not looked at in French, and the copy button was not pressed.
 
 ## 4. Written but not verified
 

@@ -10,6 +10,17 @@
     "open": "Link an agent",
     "close": "Close",
     "body": "Icons are made by talking to the agent of your code editor. Link it to NetsuIcon with this command.",
+    "mode": "Connection mode",
+    "modes": {
+      "tools": "Tools",
+      "code": "Code",
+      "both": "Both"
+    },
+    "hints": {
+      "tools": "One tool per action. Suits every model.",
+      "code": "The agent writes short isolated scripts that chain actions and return only the result. Cheaper for repeated work, with a capable model. Allowing \"netsu_code\" allows every action.",
+      "both": "Two servers: the agent chooses depending on the task."
+    },
     "ask": "Then ask it, for instance: \"make a bell icon that rings on hover\".",
     "folder": "Icons folder: {{dir}}"
   },

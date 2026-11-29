@@ -16,9 +16,11 @@
     "library": "tsx scripts/library.ts"
   },
   "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "@netsuicon/core": "workspace:^",
     "@resvg/resvg-js": "^2.6.2",
+    "quickjs-emscripten-core": "0.32.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {

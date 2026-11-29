@@ -4,33 +4,14 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Picked } from '../lib/picked';
 import { chooseLanguage, LANGUAGES, type Language, type ServerStatus } from '../lib/useIcons';
-import { CopyButton } from './CopyButton';
+import { ConnectHelp } from './ConnectHelp';
 import { Segmented } from './Segmented';
-
-// Commands are code, not prose: they are the same in every language.
-const CONNECT = 'claude mcp add --transport http netsuicon http://127.0.0.1:6210/mcp';
 
 const DOT: Record<ServerStatus, string> = {
   connecting: 'bg-warn',
   online: 'bg-ok',
   offline: 'bg-danger',
 };
-
-/** How to link the agent of a code editor to this server: the one thing to do before asking for an icon. */
-export function ConnectHelp({ dir }: { dir: string }) {
-  const { t } = useTranslation();
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-muted">{t('connect.body')}</p>
-      <div className="flex items-center gap-1 rounded-inner bg-bg p-1 pl-3">
-        <code className="min-w-0 flex-1 font-mono break-all select-all">{CONNECT}</code>
-        <CopyButton text={CONNECT} bare />
-      </div>
-      <p className="text-muted">{t('connect.ask')}</p>
-      {dir !== '' && <p className="text-muted">{t('connect.folder', { dir })}</p>}
-    </div>
-  );
-}
 
 function ConnectAgent({ dir }: { dir: string }) {
   const { t } = useTranslation();
