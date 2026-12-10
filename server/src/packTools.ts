@@ -1,17 +1,19 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { editPack, exportPage, forManner, IconError, MANNERS, MODES, newPack, reactionClip, REACTIONS, resolve, sample, sheet, type IconDoc, type Manner, type PackEdit, type Reaction } from '@netsuicon/core';
 import { z } from 'zod';
+import { familyAdvice } from './drawTools';
 import { guarded, harmony, packOutline, png, text } from './reply';
 import type { Store } from './store';
 
 const pack = z.string().describe('Name of the pack: lowercase letters, digits and dashes.');
 const section = z.record(z.string(), z.unknown()).optional();
 
-/** The pack in short, then what each of its icons does that the pack does not. */
+/** The pack in short, then what each of its icons does that the pack does not, then those out of scale. */
 function report(store: Store, name: string): string {
   const owner = store.readPack(name);
   const icons = store.all(name);
-  return [packOutline(owner, icons.map((icon) => icon.name)), ...icons.map((icon) => harmony(icon, owner))].join('\n');
+  const family = familyAdvice(icons.map((icon) => resolve(icon, owner)));
+  return [packOutline(owner, icons.map((icon) => icon.name)), ...icons.map((icon) => harmony(icon, owner)), family].filter(Boolean).join('\n');
 }
 
 /** The icon at a moment of its clip for a reaction; as it is at rest when it has none. */

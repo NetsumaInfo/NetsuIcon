@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
-import { demo, exportCss, resolve, type DemoOptions, type IconDoc } from '@netsuicon/core';
+import { demo, exportCss, resolve, review, type DemoOptions, type IconDoc } from '@netsuicon/core';
 import { Store } from '../src/store';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -122,7 +122,14 @@ function readmeLogo(): string {
   return clear.replace(/viewBox="[^"]*" width="\d+" height="\d+"/, `viewBox="${box}" width="${right - left}" height="${bottom - top}"`);
 }
 
+/** The review sheet of the courrier pack, as the `review` tool draws it: a still picture, with text. */
+function reviewPicture(): Buffer {
+  const sheet = review(names('courrier').map((icon) => drawn({ pack: 'courrier', icon })));
+  return Buffer.from(new Resvg(sheet.svg, { fitTo: { mode: 'width', value: sheet.width }, font: { loadSystemFonts: true } }).render().asPng());
+}
+
 fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, 'review.png'), reviewPicture());
 fs.writeFileSync(path.join(out, 'logo.svg'), readmeLogo());
 for (const [name, { cells, columns }] of Object.entries(FIGURES)) {
   const file = path.join(out, `${name}.svg`);

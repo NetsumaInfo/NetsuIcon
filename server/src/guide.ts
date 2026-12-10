@@ -12,6 +12,7 @@ WORKFLOW
    cheapest check. "clip" with "frames" (a number up to 12, or "keys"): one clip from start to end. "clip" with "t": one
    moment, larger. Frames show the edge of the view box.
 4. export_icon for the code. export_pack: one HTML page with every icon of a pack alive.
+An icon that exists as an SVG file (the app's own set, an open icon set): import_svg, then animate it; never redraw it.
 Every icon tool takes an optional "pack".
 
 DOCUMENT
@@ -97,6 +98,11 @@ application picks one. A clip that names none plays in both.
 IN A PAGE: hover is CSS :hover. A press needs the page: an action plays whole when the page sets data-play="<clip id>"
 on the <svg> (the id is in its data-click); a switch (it carries data-switch) goes on with data-state="on" and back
 with data-state="off". export_pack writes a page that does it; the React export does it by itself.
+
+DRAWING (mode "micro")
+- edit_icon answers "drawing checks": advice on ink past the padding, off centre or small, a stroke outside 1 to 2 px
+  at 16 px, white used as a hole (it shows on a dark screen: use fillRule "evenodd" or a gap), a fixed colour.
+- review: icons on light and dark, blurred, and beside their names at 16, 20, 24 px. Before calling a family done.
 
 APPLICATION ICONS (mode "app")
 - Full bleed: the first node is the background, a rect over the whole view box, no rx. Each platform cuts its own

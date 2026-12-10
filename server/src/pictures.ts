@@ -28,6 +28,14 @@ export function pngOf(svg: string, side: number, background?: string): Buffer {
   return Buffer.from(draw(svg, side, background).render().asPng());
 }
 
+/**
+ * A PNG of an SVG that holds text, `width` pixels wide. The system's fonts are loaded for it, which takes seconds on a
+ * busy machine.
+ */
+export function textPng(svg: string, width: number): Buffer {
+  return Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true } }).render().asPng());
+}
+
 export function dataUrl(png: Buffer): string {
   return `data:image/png;base64,${png.toString('base64')}`;
 }

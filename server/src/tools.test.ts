@@ -48,10 +48,12 @@ describe('the MCP tools', () => {
       'get_icon',
       'get_pack',
       'guide',
+      'import_svg',
       'list_icons',
       'look',
       'look_pack',
       'proof',
+      'review',
       'search_library',
       'set_language',
     ]);

@@ -3,6 +3,7 @@
 // For trying a tool by hand, and for an agent that has a shell but no MCP connection.
 // The arguments may be `@file.json`. An image in the answer is saved to the file named last.
 import fs from 'node:fs';
+import path from 'node:path';
 import process from 'node:process';
 import { connect } from './agent';
 
@@ -18,6 +19,7 @@ const args = JSON.parse(raw.startsWith('@') ? fs.readFileSync(raw.slice(1), 'utf
 const result = await call(tool, args);
 const picture = result.content.find((part) => part.data !== undefined);
 if (picture && image) {
+  fs.mkdirSync(path.dirname(image), { recursive: true });
   fs.writeFileSync(image, Buffer.from(picture.data!, 'base64'));
   console.log(`image saved to ${image}`);
 }

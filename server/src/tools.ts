@@ -2,6 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { applyOps, exportCss, exportReact, forManner, IconError, keyMoments, MANNERS, MODES, newDoc, newDocIn, OP_NAMES, sample, sheet, toSvg, type IconDoc, type Op } from '@netsuicon/core';
 import { z } from 'zod';
 import { appAdvice, registerApp as registerAppIcons } from './appTools';
+import { drawAdvice, registerDraw } from './drawTools';
 import { GUIDE } from './guide';
 import type { Library } from './library';
 import { registerPacks } from './packTools';
@@ -11,10 +12,11 @@ import { LANGUAGES, type Store } from './store';
 const name = z.string().describe('Name of the icon: lowercase letters, digits and dashes.');
 const pack = z.string().optional().describe('Name of the pack the icon is in. Leave out for an icon outside the packs.');
 
-/** The outline of an icon and, in a pack, what it does that the pack does not. */
+/** The outline of an icon, in a pack what it does that the pack does not, and the checks of its mode. */
 function after(store: Store, icon: string, owner: string | undefined): string {
   const doc = store.read(icon, owner);
-  const said = [outline(doc), ...(owner === undefined ? [] : [harmony(doc, store.readPack(owner))]), appAdvice(store.drawn(icon, owner))];
+  const drawn = store.drawn(icon, owner);
+  const said = [outline(doc), ...(owner === undefined ? [] : [harmony(doc, store.readPack(owner))]), appAdvice(drawn), drawAdvice(drawn, owner !== undefined)];
   return said.filter(Boolean).join('\n');
 }
 
@@ -216,5 +218,6 @@ export function buildServer(store: Store, library: Library): McpServer {
   registerPacks(server, store);
   registerApp(server, store);
   registerAppIcons(server, store, library);
+  registerDraw(server, store);
   return server;
 }
