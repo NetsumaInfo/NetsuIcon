@@ -148,6 +148,20 @@ Asked: use `kaankiziltug/logo-design-skill` (MIT) to improve how application ico
 - A second MCP endpoint, `/mcp-code`, beside `/mcp`. The agent gets two tools, one to look up the tools and one to run scripts that call them. The code comes from NetsuGate and is under this repository's license here. It keeps `/mcp`'s rule: each request gets its own server and transport. The session id only finds what an agent's scripts keep. After a restart the same id still works, with nothing kept.
 - The "Link an agent" panel gives the command for the tools, code mode or both.
 
+### Drawing interface icons (2026-12-10)
+
+Asked: take from `Jaksenc/icon-design` (MIT) what NetsuIcon lacks. That repository is one skill for drawing product icons, a Python checker and a gallery. Taken, as ideas rewritten for NetsuIcon: judge an icon at its use size beside text, on light and dark; a blurred row to compare weight; reuse the icon set the app already has before drawing; choose what an icon shows against what it could be confused with; holes cut out, never painted white; the weight of a stroke on screen, not in units. Left: its Python tools (the server already draws with resvg), its manifests, registries and font delivery, its evaluation harness (blind runs are recorded in NetsuSkills).
+
+| Topic | Decision |
+|---|---|
+| Drawing checks | Advice on a micro icon at rest, like the app checks: ink past 1 unit of padding, off centre by more than 1.5 units, ink under 60% of the box, a stroke outside 1 to 2 px at 16 px, white paint (a hole that shows on dark), a fixed colour outside a pack. `edit_icon` adds them to its answer. |
+| Family | An icon whose ink box is more than 25% larger or smaller than the middle of its pack is named by `look_pack`, `review` and the app. Measured on the 11 packs of the folder, 15% flagged one icon in ten, mostly chevrons and crosses drawn small on purpose. |
+| `review` | A new tool: the family on light and dark, the same row blurred, each icon beside its name at 16, 20 and 24 px, at 2 device pixels per CSS pixel. It loads the system's fonts, the only picture that does: it holds text. 24 icons at most. |
+| `import_svg` | A new tool: an SVG becomes an icon. Shapes, groups, paint, `style` declarations, polylines and polygons as paths, transforms of translate, rotate and an even scale (several: one group each). Fitted and centred in the view box of the pack; what the pack gives is left to it; a colour of the palette becomes its `$name`. Masks, gradients, text, skew: listed as left out. A document type is refused. The parser is a small one in core, no dependency. |
+| App | A pack of interface icons has a **Sizes** view beside its sheet: the same three rows as `review`, at rest. **Harmony** lists the drawing checks with the departures. An icon with no label is hidden from screen readers. |
+| Skill | A third skill, `netsu-icon-draw`. `netsu-icon-motion` sends drawing to it. |
+| Plugin | The repository is a Claude Code plugin: `.claude-plugin/` with the three skills; the plugin's MCP server is the `.mcp.json` of the root. |
+
 ## 3. Done and verified (2026-10-07)
 
 - `core`: 57 tests pass (operations, errors, sampling, CSS export, React export, page, packs, harmony, sheet, path length, switches, `trim`, manners, `hold`, icon type, self-playing icon).
@@ -239,6 +253,23 @@ Four flaws found along the way, fixed:
 - A real Claude Code (Sonnet 5.5, tools loaded on demand, one run each) made every hover clip of a 38-icon pack 100 ms longer, on a copy. All 38 were right and nothing else changed. `/mcp`: 41 calls, 0.158 $. `/mcp-code`: 4 calls, 0.060 $. Calls leave out `ToolSearch`.
 - The panel was looked at in English, in its three modes except "Code". Not looked at in French, and the copy button was not pressed.
 
+### Drawing: trials (2026-12-10)
+
+- Tests: core 99 (82 before), server 61 (57 before), all passing; `pnpm check` clean, 128 locale keys in sync. New tests cover every drawing check, the family, the review sheet, every case of the import (pack frame and palette, polylines, `style`, a non-square view box, transforms, what is left out, four refusals), and the two tools through a real in-memory MCP client.
+- `review` of `courrier` looked at: both surfaces, the blurred row, the three sizes beside the names, as intended. The drawing checks on the 11 packs of the folder: none on `courrier` and `meteo`.
+- In the app (headless Chrome, 1440 × 900, English): the **Sizes** view of `courrier`; screenshots in `docs/images/`.
+- `claude plugin validate .` passes, with three warnings: `CLAUDE.md` at the root is not plugin context, no privacy policy URL (the server is local), no icon (fixed: `.claude-plugin/icon.png`). It lists the server and the three skills.
+- Skill: a critique pass in a fresh context found 12 issues, among them a wrong live area (2 to 22 instead of 1 to 23); fixed. Routing, descriptions only (Haiku): 12 sentences out of 12 to the expected skill or to none. One blind run (Sonnet, the skill and the shell form only) added `archive` and `download` to a copy of `courrier`: no drawing check failed, its first `download` looked like `inbox` at 16 px and it changed it; 12 tool calls, 22 with retries. It found 9 gaps; fixed: the arguments of the tools (the skill now points to `mcp` alone), the folder of an image not created by `mcp`, how to choose neighbours, saying the new icons are still. A second critique pass on that text found 12 more issues, fixed; then, on the final text, routing over the eleven skills of NetsuSkills (14 out of 14) and a second blind run (`archive` and `forward`, no check failed, 3 small gaps left open). Published to NetsuSkills (0.13.0 to 0.13.2) with `netsu-icon-motion` and `netsu-app-icon`, whose descriptions now name it; the three folders are identical in both repositories. Details: NetsuSkills `docs/JOURNAL.md`.
+- The guide grew from 10,343 characters to 10,831 (+5%): `import_svg` and a DRAWING section of three lines.
+
+### Interface review (2026-12-10, same day)
+
+- A review of the app with the netsu-peccable method (no `DESIGN.md`: measured against WCAG 2.2 and the rules of the skill), at 1024 × 768 and 1280 × 800, in French. Fixed: no visible focus on the filter field; at 1024 px the toolbars of the stage and the sheet pushed the paper switch and the scrubber out of the panel, and the stage hint ran over the real sizes (the bars now wrap, the side columns are narrower below 1280 px); the list held every icon of every pack (1,539 rows) and the open icon could sit 3,394 px below the fold (a pack now lists its icons when it is open or filtered, and the open row is scrolled into view); the departures beside an icon were a bare number with their meaning in a hover tooltip (a warning sign, and words for a screen reader); while the server was still answering, the app said the folder was empty; the tab title was the same on every screen; 32 places in the French strings had a breakable space before `:`, `;` or inside `« »`.
+- `/api/icons` took 10 s with 1,376 icons in packs (each file read, checked and drawn again on every change). The store now keeps what it read while a file and its pack are unchanged: measured 0.23 s with curl, three times in a row. Four store tests.
+- Second pass, same day, with a `DESIGN.md` now written from the code (`setup.md` of the skill; the tone and the words were not asked, they are read from the strings). Added: a dot on each icon the agent changed in the last 6 s, and on a closed pack that holds one (`app/src/lib/fresh.ts`: the app compares two readings of the folder); `/` goes to the filter and the arrow keys move through the list; `Enter` and `Space` press the icon on the stage; **Download** beside **Copy** in the Code tab; the names of the tiles cut with their full name in the tooltip; numbers written the French way in the panel (`2,914`, `57 %`, `app/src/lib/numbers.ts`). Found on the way: the drawing checks wrote English words into their values (`14.4 or more`), shown inside French sentences; the values are now signs (`≥ 14.4`, `0.5–23.5`). The app has its own tests now (8).
+- Seen in the browser at 1280 × 800: the dot on a closed pack, on the row and on the tile after a file changed, gone after 6 s; `Enter` on the stage sets `data-play`; the panel in French with no English word left. The README screenshots were retaken through a second server on a copy of the tracked icons only, so that no private pack of the folder shows.
+- Not done: the download was not clicked through to a saved file (the browser pane saves nowhere this run can see).
+
 ## 4. Written but not verified
 
 - **Nobody has yet watched the redone icons move.** They are judged on still images, by the agents, then by me on a few strips. The rhythm, the `hold` jumps, the key before the shackle: to be said by watching the application.
@@ -266,6 +297,8 @@ Four flaws found along the way, fixed:
 - The issue templates and the pull request template have not been seen rendered on GitHub.
 - This file was translated from French by an agent and read through quickly, not line by line against the original.
 
+- Drawing: the imported icon set of a real app (Lucide, Heroicons) was not tried end to end; the import is tested on hand-written SVG in their style. The drawing checks measure shapes, not ink: a gap that closes at 16 px is not flagged. The **Sizes** view was not seen on a narrow screen.
+
 ## 5. Known limits
 
 - Hover and click only work if the SVG is in the page. In an `<img>` tag, only loop and arrival animations play.
@@ -287,7 +320,7 @@ Four flaws found along the way, fixed:
 
 1. Watch the 16 redone icons move, in the application, and say what is wrong; fix the guide and the skill from those remarks. Then replay the skill blind, this time through a real MCP connection.
 1 bis. **Application icons**: have a person judge the blind runs' icons and answer a real checkpoint; load the exports into Xcode and Android Studio; try an animated application icon (`in`, `hover`) with both skills. A choice remains open: flat or with volume and light (the skill goes flat first, a gradient on the background at most).
-1 ter. Skill: split it so that an agent reads only the family of its object. Harmony check: flag a visible part outside the view box. Skill: say what to do with a drop that must reappear in the middle of the image.
+1 ter. Skill: split it so that an agent reads only the family of its object. Harmony check: flag a visible part outside the view box during a clip (at rest it is flagged since 2026-12-10). Skill: say what to do with a drop that must reappear in the middle of the image.
 2. Edit by hand in the application: selection, inspector, timeline with keys, undo. For a pack: palette, stroke and motion.
 2 bis. Packs: export a whole pack at once (folder of components, SVG sprite sheet), export with CSS variables for the theme, rename and delete a pack or an icon.
 3. Reference image: import it, show it under the icon, give it to the agent.

@@ -4,7 +4,19 @@
     {
       "name": "netsuicon",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev"],
+      "runtimeArgs": [
+        "dev"
+      ],
+      "port": 1440
+    },
+    {
+      "name": "netsuicon-windows",
+      "runtimeExecutable": "pwsh",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$env:PATH = \"$env:APPDATA\\npm;$env:PATH\"; pnpm dev"
+      ],
       "port": 1440
     }
   ]

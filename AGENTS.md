@@ -4,16 +4,18 @@ Instructions for any coding agent working on this repo. `CLAUDE.md` points here:
 
 An app to make animated icons with an AI agent: small interface icons (hover, click) and application icons. The agent edits the icon through MCP with small targeted operations; the user watches it change live.
 
-## Status (2026-10-15, first slice, packs, reactions, switches, two manners, interface redone, application icons)
+## Status (2026-12-10, first slice, packs, reactions, switches, two manners, interface redone, application icons, drawing)
 
 - `core/`: the icon document, the operations, sampling, and three outputs (still SVG, animated SVG with CSS keyframes, React component on `motion/react`). Packs: shared style, palette and motion, `resolve` (what an icon inherits), `lint` (where it departs), `sheet` (all icons in one picture), `exportPage` (a pack alive on one HTML page). An icon reacts to the pointer (a `hover` clip) and to a press: an action has a `click` clip and comes back to rest, a switch has an `on` clip, stays in its other state and goes back at the next press (`core/src/clips.ts`). A clip may belong to one of two manners, `subtle` or `expressive`; an icon can carry both and an export writes one. A pack limits hover and press separately, in each manner. An icon may be one mode of another (`variant`: same button, another insertion or export mode, `core/src/variants.ts`); the stage shows the modes of a button side by side. Unit tested.
 - `server/`: local HTTP server. `/mcp-code` is code mode: the same tools, called by the agent's scripts (`server/src/codeMode.ts`). `/mcp` is the MCP endpoint (stateless streamable HTTP) for the agent of an IDE; `/api/icons` and `/api/events` feed the app. Icons are files in `icons/`; a pack is a sub-folder with a `pack.json`.
-- `app/`: web front (Vite, React, Tailwind v4). Read only. Three columns: the list (packs, icons, a filter by name), the middle (the sheet of a pack, or the stage of one icon: live, one clip replayed, a scrubber, two backgrounds, real sizes), the panel (for an icon, tabs: animations, shapes, code; for a pack: rules, harmony). The choice is in the address (`#/courrier/send`). One manner for the whole window. An icon answers the pointer and plays its click clip whole.
+- `app/`: web front (Vite, React, Tailwind v4). Read only. Three columns: the list (packs, icons, a filter by name; a dot on the icons the agent just changed), the middle (the sheet of a pack, or the stage of one icon: live, one clip replayed, a scrubber, two backgrounds, real sizes), the panel (for an icon, tabs: animations, shapes, code; for a pack: rules, harmony). The choice is in the address (`#/courrier/send`). One manner for the whole window. An icon answers the pointer and plays its click clip whole.
 - The method for animating an icon after how the thing it draws works is a skill, `netsu-icon-motion`, in `skills/`. `server/src/guide.ts` holds the format; the skill holds the method. The NetsuSkills repository publishes a copy.
 - `docs/images/`: the pictures of the README. The animated ones are written by `server/scripts/readme.ts` from the icons (`demo` in core makes an icon play by itself in a loop), and `logo.svg` from `mascot/netsuicon-app-icon.svg`, without its background and cut to its visible pixels; the two screenshots are taken by hand.
 - The app speaks English and French and starts in English. Its language is one setting kept by the server (`icons/settings.json`, git-ignored): the switch in the header and the `set_language` tool both write it, and the app follows at once.
 - Application icons (mode `app`) are drawn full bleed; each platform cuts its own shape (`core/src/appIcon.ts`). `proof` puts one to the test in one picture (platforms, no colour, blur, 64/32/16 px, the library logos it looks like), `edit_icon` adds the app checks, `export_app` writes the files of iOS, macOS (`.icns`), Windows (`.ico`), Android and the web. The method is a second skill, `netsu-app-icon`.
 - The logo library of kaankiziltug/logo-design-skill (1,432 logos, each the trademark of its owner) is downloaded into `library/` by a script and never committed. `search_library` searches it; `proof` compares a mark with every logo by its print (`core/src/print.ts`).
+- Drawing interface icons: `import_svg` brings an SVG in (`core/src/importSvg.ts`, `xml.ts`), `edit_icon` adds the drawing checks of a micro icon and `look_pack` the icons out of scale (`core/src/drawing.ts`), `review` draws a family on light and dark at 16, 20 and 24 px (`core/src/review.ts`); the app's pack has a **Sizes** view. The method is a third skill, `netsu-icon-draw`. Its ideas come from Jaksenc/icon-design (MIT); nothing was copied.
+- The repository is a Claude Code plugin (`.claude-plugin/`): the three skills and the server of `.mcp.json`.
 - Not yet: editing by hand in the app, chat inside the app, Tauri shell, Lottie, reference images, path morphing. See `docs/STATUS.md`.
 
 ## Read first
@@ -25,12 +27,14 @@ An app to make animated icons with an AI agent: small interface icons (hover, cl
 ```
 core/src/      # pure TypeScript, no DOM, no Node: types, ops, validate, sample, clips, demo, svg, length, exportCss, exportReact, exportCompose, exportPage, pack, lint, sheet;
                # application icons: parts (shapes as seen), appIcon (platforms, layers, app checks), proof, print, iconFiles (.ico, .icns)
-server/src/    # store.ts and library.ts (only code that touches the disk), tools.ts, packTools.ts and appTools.ts (MCP tools), librarySearch.ts, appExport.ts,
+               # drawing: drawing (checks of a micro icon and of a family), importSvg and xml (an SVG in), review (the sheet at use sizes)
+server/src/    # store.ts and library.ts (only code that touches the disk), tools.ts, packTools.ts, appTools.ts and drawTools.ts (MCP tools), librarySearch.ts, appExport.ts,
                # pictures.ts (resvg), reply.ts (what a tool answers), guide.ts (what the agent is told), main.ts (HTTP)
 server/scripts/  # appIcons.mjs (the SVG icons of NetsuRush and NetsuBoard), seed.ts (two example icons), mcp.ts (one tool call from a shell), agent.ts (their client), readme.ts (the pictures of the README), library.ts (downloads the logo library)
 app/src/       # components/ (Header, IconList, Stage, PackSheet, IconPanel, PackPanel, and the small ones they share), lib/ (useIcons, events, picked, reactions), locales/ (fr is the source, en)
 icons/         # <name>.nicon.json, one per icon; <pack>/pack.json and the icons of that pack. meteo and courrier are the examples; netsuicon is the icon of the project
-skills/        # netsu-icon-motion (animating) and netsu-app-icon (designing an application icon). Written for an agent that has only its folder and the guide
+skills/        # netsu-icon-draw (drawing), netsu-icon-motion (animating), netsu-app-icon (designing an application icon). Written for an agent that has only its folder and the guide
+.claude-plugin/  # the plugin: these skills and the server of .mcp.json
 library/       # git-ignored: the logo library, downloaded by `pnpm --filter @netsuicon/server library`
 mascot/        # the mascot of the Netsu icons, the icon of this app (hand-written SVG), and the icons of NetsuRush and NetsuBoard (written by appIcons.mjs)
 docs/          # STATUS.md, images/
@@ -45,7 +49,7 @@ docs/          # STATUS.md, images/
 pnpm install
 pnpm dev        # server on 127.0.0.1:6210 and app on http://localhost:1440
 pnpm check      # types everywhere + same locale keys
-pnpm test       # vitest: core and the MCP tools
+pnpm test       # vitest: core, the MCP tools and the app's logic
 pnpm --filter @netsuicon/server seed        # example icons, needs the server running
 pnpm --filter @netsuicon/server mcp look_pack '{"pack":"meteo"}' out.png   # any tool, from a shell
 pnpm --filter @netsuicon/server readme      # the animated pictures of the README, after an icon changed
@@ -64,6 +68,7 @@ Ports: app **1440**, server **6210** (1420 and 1430 belong to other Netsu apps).
 - A logo or an icon shown in a README or a page has a **transparent background** and fills its frame: its view box is cut to its visible pixels, glow included. Never a square of background colour around it.
 - Licenses: MIT, Apache, BSD, MPL only.
 - File ≤ 300 lines (ceiling 400), function ≤ 40, React component ≤ 200. No dead code.
+- UI and UI text follow [`DESIGN.md`](DESIGN.md). Read it before writing a screen, a component or any string a user sees.
 - No hard-coded visible text: `app/src/locales/fr/` (the source for wording), then every other language, same change.
 - Every change of an icon goes through `applyOps` (`core/src/ops.ts`): all or nothing, validated. A document that is saved can always be rendered and exported.
 - An icon of a pack is drawn through `resolve(doc, pack)`, never straight from its file: the file holds `$names` and no style. `Store.write` and `Store.writePack` refuse what could not be drawn.
