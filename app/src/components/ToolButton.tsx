@@ -16,7 +16,7 @@ export function ToolButton({ pressed, onClick, title, children }: ToolButtonProp
       title={title}
       onClick={onClick}
       className={clsx(
-        'flex h-control items-center gap-1.5 rounded-control px-2',
+        'flex h-control shrink-0 items-center gap-1.5 rounded-control px-2 whitespace-nowrap',
         pressed ? 'bg-accent text-fg' : 'text-muted hover:bg-surface-2 hover:text-fg',
       )}
     >

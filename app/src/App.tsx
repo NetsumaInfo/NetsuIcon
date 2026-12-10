@@ -17,6 +17,8 @@ const START = 'pnpm dev';
 function Empty({ status, dir }: { status: ServerStatus; dir: string }) {
   const { t } = useTranslation();
   const offline = status === 'offline';
+  // Until the server answers, nothing is known: no empty folder, no help to connect.
+  if (status === 'connecting') return <p className="flex flex-1 items-center justify-center rounded-panel bg-surface text-muted">{t('empty.loading')}</p>;
   return (
     <div className="flex flex-1 items-center justify-center rounded-panel bg-surface">
       <div className="flex max-w-lg flex-col gap-3 p-6">
@@ -35,7 +37,8 @@ function Empty({ status, dir }: { status: ServerStatus; dir: string }) {
 }
 
 export function App() {
-  const { status, dir, language, icons, packs } = useIcons();
+  const { t } = useTranslation();
+  const { status, dir, language, icons, packs, fresh } = useIcons();
   const [picked, pick] = usePicked();
   const { owner, doc } = shown(icons, packs, picked);
   const drawn = useMemo(() => doc && resolve(doc, owner?.pack), [doc, owner]);
@@ -52,6 +55,11 @@ export function App() {
   const inUse = owner?.pack.motion.manner ?? 'subtle';
   useEffect(() => setManner(inUse), [current.pack, inUse]);
 
+  // The tab says what is open, as the header does.
+  useEffect(() => {
+    document.title = [current.icon, current.pack, t('title')].filter(Boolean).join(' · ');
+  }, [current.icon, current.pack, t]);
+
   return (
     <div className="flex h-full flex-col gap-2 p-2">
       <Header status={status} dir={dir} language={language} current={current} onSelect={pick} />
@@ -59,7 +67,7 @@ export function App() {
         <Empty status={status} dir={dir} />
       ) : (
         <main className="flex min-h-0 flex-1 gap-2">
-          <IconList icons={icons} packs={packs} current={current} onSelect={pick} />
+          <IconList icons={icons} packs={packs} current={current} fresh={fresh} onSelect={pick} />
           {doc && drawn ? (
             // Another icon starts on a fresh stage: what was played or stopped belonged to the one before.
             <Stage
@@ -72,9 +80,9 @@ export function App() {
               onMode={(icon) => pick({ pack: current.pack, icon })}
             />
           ) : (
-            owner && <PackSheet {...owner} manner={manner} onManner={setManner} onOpen={(icon) => pick({ pack: owner.pack.name, icon })} />
+            owner && <PackSheet {...owner} manner={manner} onManner={setManner} fresh={fresh} onOpen={(icon) => pick({ pack: owner.pack.name, icon })} />
           )}
-          <aside className="flex w-96 shrink-0 flex-col rounded-panel bg-surface">
+          <aside className="flex w-80 shrink-0 flex-col rounded-panel bg-surface xl:w-96">
             {doc && drawn ? <IconPanel doc={drawn} source={doc} manner={manner} /> : owner && <PackPanel {...owner} />}
           </aside>
         </main>

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { lint, MANNERS, REACTIONS, type IconDoc, type Limits, type Pack } from '@netsuicon/core';
+import { drawLint, familyLint, lint, MANNERS, REACTIONS, resolve, type DrawFinding, type Finding, type IconDoc, type Limits, type Pack } from '@netsuicon/core';
+import { localNumbers } from '../lib/numbers';
 import { Segmented } from './Segmented';
 
 const TABS = ['rules', 'harmony'] as const;
@@ -31,7 +32,8 @@ function Pairs({ rows }: { rows: [string, string, string?][] }) {
 
 /** How far each reaction may go, in each manner: one line a reaction, the same columns for all. */
 function LimitsTable({ pack }: { pack: Pack }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const local = (text: string): string => localNumbers(text, i18n.language);
   const sets: Record<(typeof MANNERS)[number], Record<(typeof REACTIONS)[number], Limits>> = { subtle: pack.motion, expressive: pack.motion.expressive };
   return (
     <table className="w-full text-left">
@@ -59,9 +61,9 @@ function LimitsTable({ pack }: { pack: Pack }) {
               <tr key={reaction} className="font-mono">
                 <th className="h-row font-sans font-normal">{t(`reaction.${reaction}`)}</th>
                 <td>{t('pack.limits.ms', { min: duration[0], max: duration[1] })}</td>
-                <td>{t('pack.limits.units', { n: maxTranslate })}</td>
-                <td>{t('pack.limits.degrees', { n: maxRotate })}</td>
-                <td>{t('pack.limits.range', { low: scale[0], high: scale[1] })}</td>
+                <td>{local(t('pack.limits.units', { n: maxTranslate }))}</td>
+                <td>{local(t('pack.limits.degrees', { n: maxRotate }))}</td>
+                <td>{local(t('pack.limits.range', { low: scale[0], high: scale[1] }))}</td>
               </tr>
             );
           })}
@@ -97,8 +99,16 @@ function Rules({ pack }: { pack: Pack }) {
   );
 }
 
-function Harmony({ departing }: { departing: { name: string; findings: ReturnType<typeof lint> }[] }) {
-  const { t } = useTranslation();
+/** What one icon does that its pack does not, and where it may read badly at its size. */
+interface Departing {
+  name: string;
+  findings: Finding[];
+  drawing: DrawFinding[];
+}
+
+function Harmony({ departing }: { departing: Departing[] }) {
+  const { t, i18n } = useTranslation();
+  const local = (text: string): string => localNumbers(text, i18n.language);
   if (departing.length === 0) return <p className="text-ok">{t('pack.fits')}</p>;
   return (
     <>
@@ -110,7 +120,12 @@ function Harmony({ departing }: { departing: { name: string; findings: ReturnTyp
             {entry.findings.map((finding) => (
               <li key={`${finding.code} ${finding.where}`}>
                 {/* Every sentence takes the same two values; the ones about a missing reaction use neither. */}
-                <span className="font-mono text-fg">{finding.where}</span> {t(`lint.${finding.code}` as 'lint.frame', { got: finding.got, want: finding.want })}
+                <span className="font-mono text-fg">{finding.where}</span> {local(t(`lint.${finding.code}` as 'lint.frame', { got: finding.got, want: finding.want }))}
+              </li>
+            ))}
+            {entry.drawing.map((finding) => (
+              <li key={`draw ${finding.code} ${finding.where}`}>
+                <span className="font-mono text-fg">{finding.where}</span> {local(t(`draw.${finding.code}` as 'draw.padding', { got: finding.got, want: finding.want }))}
               </li>
             ))}
           </ul>
@@ -118,6 +133,19 @@ function Harmony({ departing }: { departing: { name: string; findings: ReturnTyp
       ))}
     </>
   );
+}
+
+/** Every icon with something to say about it: its departures from the pack, then, for an interface icon, its drawing checks. */
+function departingOf(pack: Pack, icons: IconDoc[]): Departing[] {
+  const drawn = icons.map((icon) => resolve(icon, pack));
+  const family = familyLint(drawn);
+  return icons
+    .map((icon, index) => {
+      const drawing = drawLint(drawn[index]!, true);
+      const scale = family.get(icon.name);
+      return { name: icon.name, findings: lint(icon, pack), drawing: scale ? [...drawing, scale] : drawing };
+    })
+    .filter((entry) => entry.findings.length + entry.drawing.length > 0);
 }
 
 interface PackPanelProps {
@@ -129,10 +157,10 @@ interface PackPanelProps {
 export function PackPanel({ pack, icons }: PackPanelProps) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>('rules');
-  const departing = icons.map((icon) => ({ name: icon.name, findings: lint(icon, pack) })).filter((entry) => entry.findings.length > 0);
+  const departing = useMemo(() => departingOf(pack, icons), [pack, icons]);
   const choices = [
     { value: 'rules' as const, label: t('pack.rules') },
-    { value: 'harmony' as const, label: t('pack.harmony'), count: departing.reduce((sum, entry) => sum + entry.findings.length, 0) },
+    { value: 'harmony' as const, label: t('pack.harmony'), count: departing.reduce((sum, entry) => sum + entry.findings.length + entry.drawing.length, 0) },
   ];
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3 p-2">

@@ -61,8 +61,8 @@ export function Stage({ doc, pack, manner, onManner, modes = [], onMode }: Stage
 
   return (
     <section className="flex min-w-0 flex-1 flex-col gap-2 rounded-panel bg-surface p-2">
-      <div className="flex h-bar items-center gap-2 pl-1">
-        <h2 className="text-base font-semibold">{doc.name}</h2>
+      <div className="flex min-h-bar flex-wrap items-center gap-2 pl-1">
+        <h2 className="text-base font-semibold whitespace-nowrap">{doc.name}</h2>
         <span className="rounded-control border border-border px-1.5 py-0.5 text-muted" title={t(`typeHint.${type}`)}>
           {t(`type.${type}`)}
         </span>
@@ -76,18 +76,21 @@ export function Stage({ doc, pack, manner, onManner, modes = [], onMode }: Stage
 
       <div className={clsx('relative flex min-h-0 flex-1 items-center justify-center rounded-inner', PAPERS[paper])}>
         {/* The key replays a forced clip: a new element starts its animations again. */}
-        <IconBox key={`${playing} ${view.kind === 'play' ? view.run : 0}`} svg={svg} label={doc.name} alive={view.kind === 'live'} app={doc.mode === 'app'} className="aspect-square h-3/5 max-h-80" />
-        {view.kind === 'live' && clips.length > 0 && <p className="absolute bottom-3 opacity-60">{t(`typeHint.${type}`)}</p>}
-        <div className="absolute right-3 bottom-3 flex items-end gap-3" title={t('stage.sizes')}>
-          {realSizes(doc).map((size) => (
-            <div key={size} style={{ width: size, height: size }}>
-              <IconBox svg={live} app={doc.mode === 'app'} className="size-full" />
-            </div>
-          ))}
+        <IconBox key={`${playing} ${view.kind === 'play' ? view.run : 0}`} svg={svg} label={doc.name} alive={view.kind === 'live'} keys app={doc.mode === 'app'} className="aspect-square h-3/5 max-h-80 rounded-inner" />
+        {/* The hint and the real sizes share the bottom edge: in a narrow window the hint wraps instead of running over them. */}
+        <div className="absolute inset-x-3 bottom-3 flex items-end gap-3">
+          {view.kind === 'live' && clips.length > 0 && <p className="min-w-0 opacity-60">{t(`typeHint.${type}`)}</p>}
+          <div className="ml-auto flex shrink-0 items-end gap-3" title={t('stage.sizes')}>
+            {realSizes(doc).map((size) => (
+              <div key={size} style={{ width: size, height: size }}>
+                <IconBox svg={live} app={doc.mode === 'app'} className="size-full" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="flex h-bar items-center gap-1">
+      <div className="flex min-h-bar flex-wrap items-center gap-1">
         <ToolButton pressed={view.kind === 'live'} onClick={() => setView({ kind: 'live' })} title={t('stage.liveHint')}>
           {t('stage.live')}
         </ToolButton>

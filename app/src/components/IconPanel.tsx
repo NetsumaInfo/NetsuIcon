@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { exportCss, exportReact, MANNERS, walk, type Clip, type IconDoc, type IconNode, type Manner } from '@netsuicon/core';
 import { CopyButton } from './CopyButton';
+import { DownloadButton } from './DownloadButton';
 import { Segmented } from './Segmented';
 
 const TABS = ['clips', 'layers', 'code'] as const;
@@ -9,6 +10,13 @@ type Tab = (typeof TABS)[number];
 
 const FORMATS = ['svg', 'react', 'json'] as const;
 type Format = (typeof FORMATS)[number];
+
+/** The file each format is saved as, and its type. */
+const FILES: Record<Format, { extension: string; type: string }> = {
+  svg: { extension: 'svg', type: 'image/svg+xml' },
+  react: { extension: 'tsx', type: 'text/plain' },
+  json: { extension: 'nicon.json', type: 'application/json' },
+};
 
 /** The properties a clip animates, gathered by node: a part and what it does. */
 function byNode(clip: Clip): [string, string[]][] {
@@ -101,6 +109,7 @@ function Code({ doc, source, manner }: IconPanelProps) {
       <div className="flex shrink-0 items-center gap-1">
         <Segmented<Format> label={t('code.title')} choices={FORMATS.map((value) => ({ value, label: t(`code.${value}`) }))} value={format} onChange={setFormat} />
         <div className="flex-1" />
+        <DownloadButton text={code} file={`${doc.name}.${FILES[format].extension}`} type={FILES[format].type} />
         <CopyButton text={code} />
       </div>
       <pre className="min-h-0 flex-1 overflow-auto rounded-inner bg-bg p-3 font-mono break-all whitespace-pre-wrap">{code}</pre>

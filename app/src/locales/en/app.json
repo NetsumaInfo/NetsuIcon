@@ -21,7 +21,7 @@
       "code": "The agent writes short isolated scripts that chain actions and return only the result. Cheaper for repeated work, with a capable model. Allowing \"netsu_code\" allows every action.",
       "both": "Two servers: the agent chooses depending on the task."
     },
-    "ask": "Then ask it, for instance: \"make a bell icon that rings on hover\".",
+    "ask": "Then ask it, for example: \"make a bell icon that rings on hover\".",
     "folder": "Icons folder: {{dir}}"
   },
   "list": {
@@ -82,7 +82,12 @@
     "fits": "Every icon follows the pack.",
     "findings_one": "{{count}} departure from the pack",
     "findings_other": "{{count}} departures from the pack",
-    "open": "Open {{name}}"
+    "open": "Open {{name}}",
+    "view": {
+      "label": "View",
+      "sheet": "Sheet",
+      "sizes": "Sizes"
+    }
   },
   "lint": {
     "frame": "is {{got}}; the pack is {{want}}.",
@@ -96,12 +101,22 @@
     "no_hover": "reacts to a click but not to a hover.",
     "no_click": "reacts to a hover but not to a click."
   },
+  "draw": {
+    "padding": "ink past the padding of the box ({{got}}; aim {{want}}).",
+    "off_centre": "off centre, across and down ({{got}}; aim {{want}}).",
+    "small": "small in its box: it looks smaller than its neighbours ({{got}}; aim {{want}}).",
+    "stroke_weight": "stroke outside 1 to 2 px at 16 px: it fades or blots beside text ({{got}}; aim {{want}}).",
+    "white_cutout": "white used as a hole: a white patch on a dark screen ({{got}}; aim {{want}}).",
+    "fixed_colour": "a fixed colour: the icon does not follow the text colour ({{got}}; aim {{want}}).",
+    "family_size": "out of scale with the rest of the pack ({{got}}; aim {{want}})."
+  },
   "crash": {
     "title": "Something broke the display",
     "body": "Your icons are untouched: they are in their files. Reload the page; if it comes back, this is the error to report.",
     "reload": "Reload"
   },
   "empty": {
+    "loading": "Loading the icons…",
     "title": "No icon yet",
     "offlineTitle": "The server does not answer",
     "offlineBody": "Start it from the project folder with this command."
@@ -150,6 +165,17 @@
     "react": "React",
     "json": "Document",
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "download": "Download"
+  },
+  "fresh": {
+    "icon": "Changed by the agent a moment ago",
+    "pack_one": "{{count}} icon changed by the agent a moment ago",
+    "pack_other": "{{count}} icons changed by the agent a moment ago"
+  },
+  "sizes": {
+    "family": "{{surface}} · the family at {{size}} px",
+    "squint": "Blurred: equal weight reads as an even grey",
+    "beside": "Beside their names, at {{sizes}} px"
   }
 }

@@ -18,11 +18,11 @@
     },
     "hints": {
       "tools": "Un outil par action. Convient à tous les modèles.",
-      "code": "L'agent écrit de courts scripts isolés qui enchaînent les actions et ne lui renvoient que le résultat. Plus économe pour le travail en série, avec un bon modèle. Autoriser « netsu_code » autorise toutes les actions.",
-      "both": "Deux serveurs : l'agent choisit selon la tâche."
+      "code": "L'agent écrit de courts scripts isolés qui enchaînent les actions et ne lui renvoient que le résultat. Plus économe pour le travail en série, avec un bon modèle. Autoriser « netsu_code » autorise toutes les actions.",
+      "both": "Deux serveurs : l'agent choisit selon la tâche."
     },
-    "ask": "Puis demandez-lui, par exemple : « crée une icône de cloche qui sonne au survol ».",
-    "folder": "Dossier des icônes : {{dir}}"
+    "ask": "Puis demandez-lui, par exemple : « crée une icône de cloche qui sonne au survol ».",
+    "folder": "Dossier des icônes : {{dir}}"
   },
   "list": {
     "title": "Icônes",
@@ -40,8 +40,8 @@
     "still": "Fixe"
   },
   "typeHint": {
-    "action": "Survolez, puis cliquez : l'action se joue et l'icône revient au repos.",
-    "switch": "Survolez, puis cliquez : l'icône s'active et le reste. Un second clic la désactive.",
+    "action": "Survolez, puis cliquez : l'action se joue et l'icône revient au repos.",
+    "switch": "Survolez, puis cliquez : l'icône s'active et le reste. Un second clic la désactive.",
     "state": "Elle bouge seule tant que l'état dure.",
     "arrival": "Elle se joue une fois, à l'apparition.",
     "still": "Cette icône n'a pas encore d'animation."
@@ -65,43 +65,58 @@
     "noPalette": "Aucune couleur nommée",
     "style": "Style",
     "motion": "Mouvement",
-    "ease": "Courbe par défaut : {{ease}}",
+    "ease": "Courbe par défaut : {{ease}}",
     "inUse": "utilisée par l'application",
     "limits": {
       "duration": "Durée",
       "translate": "Trajet",
       "rotate": "Angle",
       "scale": "Échelle",
-      "ms": "{{min}}–{{max}} ms",
+      "ms": "{{min}}–{{max}} ms",
       "units": "{{n}} u.",
       "degrees": "{{n}}°",
       "range": "{{low}}–{{high}}"
     },
     "harmony": "Harmonie",
-    "advice": "Des conseils, pas des erreurs : une icône peut s'écarter du pack exprès.",
+    "advice": "Des conseils, pas des erreurs : une icône peut s'écarter du pack exprès.",
     "fits": "Toutes les icônes suivent le pack.",
     "findings_one": "{{count}} écart avec le pack",
     "findings_other": "{{count}} écarts avec le pack",
-    "open": "Ouvrir {{name}}"
+    "open": "Ouvrir {{name}}",
+    "view": {
+      "label": "Vue",
+      "sheet": "Planche",
+      "sizes": "Tailles"
+    }
   },
   "lint": {
-    "frame": "est en {{got}} ; le pack est en {{want}}.",
-    "own_style": "vaut {{got}} ; le pack fixe {{want}}.",
+    "frame": "est en {{got}} ; le pack est en {{want}}.",
+    "own_style": "vaut {{got}} ; le pack fixe {{want}}.",
     "off_palette": "{{got}} n'est pas dans la palette. Utiliser {{want}}.",
-    "stroke_width": "trait de {{got}} ; le pack dessine en {{want}}.",
-    "duration": "dure {{got}} ms ; pour cette réaction le pack demande {{want}} ms.",
-    "translate": "bouge de {{got}} unités ; le pack s'arrête à {{want}}.",
-    "rotate": "tourne de {{got}}° ; le pack s'arrête à {{want}}°.",
-    "scale": "échelle {{got}} ; le pack reste dans {{want}}.",
+    "stroke_width": "trait de {{got}} ; le pack dessine en {{want}}.",
+    "duration": "dure {{got}} ms ; pour cette réaction le pack demande {{want}} ms.",
+    "translate": "bouge de {{got}} unités ; le pack s'arrête à {{want}}.",
+    "rotate": "tourne de {{got}}° ; le pack s'arrête à {{want}}°.",
+    "scale": "échelle {{got}} ; le pack reste dans {{want}}.",
     "no_hover": "réagit au clic mais pas au survol.",
     "no_click": "réagit au survol mais pas au clic."
   },
+  "draw": {
+    "padding": "dépasse la marge de la boîte ({{got}} ; viser {{want}}).",
+    "off_centre": "décentrée, en travers et vers le bas ({{got}} ; viser {{want}}).",
+    "small": "petite dans sa boîte : elle paraît plus petite que ses voisines ({{got}} ; viser {{want}}).",
+    "stroke_weight": "trait hors de 1 à 2 px à 16 px : il s'efface ou empâte à côté du texte ({{got}} ; viser {{want}}).",
+    "white_cutout": "du blanc qui fait un trou : une tache blanche sur écran sombre ({{got}} ; viser {{want}}).",
+    "fixed_colour": "une couleur fixe : l'icône ne suit pas la couleur du texte ({{got}} ; viser {{want}}).",
+    "family_size": "pas à l'échelle du reste du pack ({{got}} ; viser {{want}})."
+  },
   "crash": {
     "title": "Quelque chose a cassé l'affichage",
-    "body": "Vos icônes ne sont pas touchées : elles sont dans leurs fichiers. Rechargez la page ; si cela revient, voici l'erreur à signaler.",
+    "body": "Vos icônes ne sont pas touchées : elles sont dans leurs fichiers. Rechargez la page ; si cela revient, voici l'erreur à signaler.",
     "reload": "Recharger"
   },
   "empty": {
+    "loading": "Chargement des icônes…",
     "title": "Aucune icône pour l'instant",
     "offlineTitle": "Le serveur ne répond pas",
     "offlineBody": "Lancez-le depuis le dossier du projet avec cette commande."
@@ -112,7 +127,7 @@
     "play": "Rejouer cette animation",
     "noClip": "Pas encore d'animation",
     "scrub": "Avancer à la main dans l'animation",
-    "time": "{{at}} / {{of}} ms",
+    "time": "{{at}} / {{of}} ms",
     "paper": "Fond",
     "dark": "Sombre",
     "light": "Clair",
@@ -141,7 +156,7 @@
     "clips": "Animations",
     "noLayer": "Aucune forme",
     "noClip": "Aucune animation",
-    "duration": "{{ms}} ms",
+    "duration": "{{ms}} ms",
     "unseen": "invisible au repos"
   },
   "code": {
@@ -150,6 +165,17 @@
     "react": "React",
     "json": "Document",
     "copy": "Copier",
-    "copied": "Copié"
+    "copied": "Copié",
+    "download": "Télécharger"
+  },
+  "fresh": {
+    "icon": "Modifiée à l'instant par l'agent",
+    "pack_one": "{{count}} icône modifiée à l'instant par l'agent",
+    "pack_other": "{{count}} icônes modifiées à l'instant par l'agent"
+  },
+  "sizes": {
+    "family": "{{surface}} · la famille à {{size}} px",
+    "squint": "Floutée : un poids égal donne un gris égal",
+    "beside": "À côté de leur nom, à {{sizes}} px"
   }
 }

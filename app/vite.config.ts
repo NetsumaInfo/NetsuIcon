@@ -14,9 +14,9 @@ export default defineConfig({
   clearScreen: false,
   server: {
     // 1420 is NetsuRush and NetsuDotto, 1430 is NetsuFlow.
-    port: 1440,
+    port: Number(process.env.NETSUICON_APP_PORT ?? 1440),
     strictPort: true,
     // The icons and their changes come from the local server (server/src/main.ts).
-    proxy: { '/api': 'http://127.0.0.1:6210' },
+    proxy: { '/api': `http://127.0.0.1:${process.env.NETSUICON_PORT ?? 6210}` },
   },
 });
