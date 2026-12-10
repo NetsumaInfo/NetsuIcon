@@ -11,6 +11,12 @@ export const LANGUAGES = ['en', 'fr'] as const;
 export type Language = (typeof LANGUAGES)[number];
 const NAME = /^[a-z0-9][a-z0-9-]*$/;
 
+/** What a file is at the moment: it changed when this changed. */
+function stampOf(file: string): string {
+  const stat = fs.statSync(file, { throwIfNoEntry: false });
+  return stat ? `${stat.mtimeMs}:${stat.size}` : '';
+}
+
 function saveJson(file: string, value: unknown): void {
   const draft = `${file}.tmp`;
   fs.writeFileSync(draft, `${JSON.stringify(value, null, 2)}\n`);
@@ -22,6 +28,13 @@ function saveJson(file: string, value: unknown): void {
  * own icons. The only place that touches the disk.
  */
 export class Store {
+  /**
+   * The icon files read by `all`, as they were the last time, with the stamp of the file and of its pack. The app
+   * reads the whole folder after every change: only the files that changed are read and checked again.
+   * The documents are shared: a caller copies one before changing it, as `resolve` does.
+   */
+  private readonly seen = new Map<string, { stamp: string; doc: IconDoc | undefined }>();
+
   constructor(readonly dir: string) {
     fs.mkdirSync(dir, { recursive: true });
   }
@@ -98,6 +111,11 @@ export class Store {
 
   read(name: string, pack?: string): IconDoc {
     if (pack !== undefined) this.readPack(pack);
+    return this.load(name, pack);
+  }
+
+  /** The file of an icon, its pack already known to exist. */
+  private load(name: string, pack: string | undefined): IconDoc {
     const file = this.file(name, pack);
     if (!fs.existsSync(file)) {
       const place = pack === undefined ? 'outside the packs' : `in pack "${pack}"`;
@@ -114,16 +132,27 @@ export class Store {
   /** Icons that can be read and drawn; a file that cannot is skipped, not fatal. */
   all(pack?: string): IconDoc[] {
     const owner = pack === undefined ? undefined : this.readPack(pack);
+    const packStamp = pack === undefined ? '' : stampOf(path.join(this.folder(pack), PACK_FILE));
     return this.names(pack).flatMap((name) => {
-      try {
-        const doc = this.read(name, pack);
-        validate(doc);
-        resolve(doc, owner);
-        return [doc];
-      } catch {
-        return [];
-      }
+      const file = this.file(name, pack);
+      const stamp = `${stampOf(file)} ${packStamp}`;
+      const known = this.seen.get(file);
+      if (known?.stamp !== stamp) this.seen.set(file, { stamp, doc: this.checked(name, pack, owner) });
+      const doc = this.seen.get(file)!.doc;
+      return doc ? [doc] : [];
     });
+  }
+
+  /** The icon, when it can be read and drawn with its pack. */
+  private checked(name: string, pack: string | undefined, owner: Pack | undefined): IconDoc | undefined {
+    try {
+      const doc = this.load(name, pack);
+      validate(doc);
+      resolve(doc, owner);
+      return doc;
+    } catch {
+      return undefined;
+    }
   }
 
   /** Saves the icon, unless it is not valid or uses a colour its pack does not have. */
