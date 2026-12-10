@@ -20,3 +20,6 @@ export { partsOf, union, type Box, type Part } from './parts';
 export { proof, type Picture, type ProofOptions } from './proof';
 export { fingerprint, likeness, PRINT } from './print';
 export { ICNS_TYPES, icns, ico, type Png } from './iconFiles';
+export { DRAW_FINDING_CODES, drawFindingText, drawLint, familyLint, inkBox, USE_SIZE, type DrawFinding, type DrawFindingCode } from './drawing';
+export { importSvg, type Imported, type ImportOptions } from './importSvg';
+export { review, THEMES, type ReviewOptions } from './review';
