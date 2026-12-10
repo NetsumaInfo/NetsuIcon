@@ -100,15 +100,23 @@ Before animating, the agent says how the real thing works: where the moving part
 
 ### Packs
 
-A pack holds the icons of one application, in `icons/<pack>/` with a `pack.json`. It sets their style (stroke width, ends), a palette of named colours that icons write as `$brand`, and their motion: its character in one sentence, the default easing, and how long and how far a hover or a click may go, in each manner. Icons copy none of it, so changing the pack changes every icon at once. An icon that departs from its pack is reported, as advice: it may do so on purpose.
+<img src="docs/images/apps.svg" width="568" alt="Eight icons from four real applications playing their click: a send plane, an audio wave, a camera that moves, an image being added, a refresh, an upload, a folder that opens, a filled paper plane">
+
+A pack holds the icons of one application, in `icons/<pack>/` with a `pack.json`. Above, icons from the packs of NetsuRush, NetsuBoard, Fulguria and AMVerge, each in its own style: the last pack draws with fills, not strokes. It sets their style (stroke width, ends), a palette of named colours that icons write as `$brand`, and their motion: its character in one sentence, the default easing, and how long and how far a hover or a click may go, in each manner. Icons copy none of it, so changing the pack changes every icon at once. An icon that departs from its pack is reported, as advice: it may do so on purpose.
 
 ### Modes of a button
 
-Some buttons do their action in a mode picked elsewhere: insert or overwrite, an export target, a loop mode. Each mode is an icon of the same pack, marked with `variant` (`{"of": "insert", "mode": "overwrite"}`). They share the same rest picture and hover, and only the press differs. The stage shows the modes of a button side by side.
+Some buttons do their action in a mode picked elsewhere: insert or overwrite, an export target, a loop mode. Each mode is an icon of the same pack, marked with `variant` (`{"of": "insert", "mode": "overwrite"}`), and its press shows what that mode does. The stage shows the modes of a button side by side. Below, the loop button of NetsuBoard: it turns around, plays once to the end, or goes back and forth.
+
+<img src="docs/images/variants.svg" width="436" alt="One button in three modes: a circular arrow that turns, an arrow that runs once to a bar, a double arrow whose dot goes back and forth">
 
 ### Application icons
 
-Two modes share the app. **Interface** icons are strokes in a view box of 24. **Application** icons are fills and gradients in a view box of 1024, drawn full bleed: iOS, macOS and Android each cut their own shape from them. The agent tests one with `proof`, in one picture: on every platform, on a dark screen, without colour, blurred, at 64, 32 and 16 px, and next to the three logos it looks most like in a library of 1,432 real logos. `export_app` writes the files of iOS, macOS (PNG and `.icns`), Windows (`.ico`), Android (adaptive layers, round and monochrome) and the web (favicons, touch icon, `site.webmanifest`).
+Two modes share the app. **Interface** icons are strokes in a view box of 24. **Application** icons are fills and gradients in a view box of 1024, drawn full bleed: iOS, macOS and Android each cut their own shape from them. The agent tests one with `proof`, in one picture: on every platform, on a dark screen, without colour, blurred, at 64, 32 and 16 px, and next to the three logos it looks most like in a library of 1,432 real logos.
+
+<img src="docs/images/proof.png" width="592" alt="An example application icon, a white star on blue, as iOS, macOS and Android cut it and on a dark screen; then without colour, blurred, in two tones, and at 64, 32 and 16 pixels">
+
+That is the `proof` of the example icon `spark-app`, without its enlarged pixels and the library logos. Then `export_app` writes the files of iOS, macOS (PNG and `.icns`), Windows (`.ico`), Android (adaptive layers, round and monochrome) and the web (favicons, touch icon, `site.webmanifest`).
 
 The icons of NetsuRush and NetsuBoard, built from the Netsu mascot, are SVG files in [`mascot/`](mascot), written by `server/scripts/appIcons.mjs`: the format has no blur.
 

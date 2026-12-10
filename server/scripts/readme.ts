@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
-import { demo, exportCss, resolve, review, type DemoOptions, type IconDoc } from '@netsuicon/core';
+import { demo, exportCss, proof, resolve, review, type DemoOptions, type IconDoc } from '@netsuicon/core';
 import { Store } from '../src/store';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +34,14 @@ interface Cell {
 function drawn({ pack, icon }: Cell): IconDoc {
   const owner = store.readPack(pack);
   return resolve(store.read(icon, pack), owner);
+}
+
+/** Cells of the packs of real applications: `pack/icon`, in the manner those applications use. */
+function real(names: string[]): Cell[] {
+  return names.map((name) => {
+    const [pack, icon] = name.split('/') as [string, string];
+    return { pack, icon };
+  });
 }
 
 /** The cells side by side, every icon playing in a loop of the same length so that the picture never drifts apart. */
@@ -97,6 +105,25 @@ const FIGURES: Record<string, { cells: Cell[]; columns: number }> = {
       { pack: 'meteo', icon: 'rain', caption: 'expressive', show: { manner: 'expressive' } },
     ],
   },
+  // One button of NetsuBoard in its three loop modes: the press differs with the mode.
+  variants: {
+    columns: 3,
+    cells: ['loop', 'once', 'pingpong'].map((mode) => ({ pack: 'netsuboard', icon: `seq-loop-mode-${mode}`, caption: mode })),
+  },
+  // Icons of four real applications, each pack with its own style.
+  apps: {
+    columns: 4,
+    cells: real([
+      'netsurush/chat-send',
+      'netsurush/audio-wave',
+      'netsuboard/camera-move',
+      'netsuboard/add-image',
+      'fulguria/refresh',
+      'fulguria/upload',
+      'amverge/folder-open',
+      'amverge/paper-plane',
+    ]),
+  },
 };
 
 /** Pixels fainter than this are not counted in the edge of the logo. */
@@ -128,7 +155,14 @@ function reviewPicture(): Buffer {
   return Buffer.from(new Resvg(sheet.svg, { fitTo: { mode: 'width', value: sheet.width }, font: { loadSystemFonts: true } }).render().asPng());
 }
 
+/** The example application icon as `proof` draws it: each platform's cut, a dark screen, no colour, blurred, small. */
+function proofPicture(): Buffer {
+  const sheet = proof(store.read('spark-app'));
+  return Buffer.from(new Resvg(sheet.svg, { fitTo: { mode: 'width', value: sheet.width } }).render().asPng());
+}
+
 fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, 'proof.png'), proofPicture());
 fs.writeFileSync(path.join(out, 'review.png'), reviewPicture());
 fs.writeFileSync(path.join(out, 'logo.svg'), readmeLogo());
 for (const [name, { cells, columns }] of Object.entries(FIGURES)) {
