@@ -16,7 +16,11 @@
     {
       "type": "path",
       "id": "clapper",
-      "d": "M10.3 21a1.94 1.94 0 0 0 3.4 0"
+      "d": "M10.3 21a1.94 1.94 0 0 0 3.4 0",
+      "origin": [
+        12,
+        2
+      ]
     },
     {
       "type": "path",
@@ -38,8 +42,8 @@
   "clips": [
     {
       "trigger": "hover",
-      "duration": 400,
-      "id": "sway",
+      "duration": 450,
+      "id": "chime",
       "tracks": [
         {
           "node": "body",
@@ -47,15 +51,49 @@
           "keys": [
             {
               "t": 0,
-              "v": 0
+              "v": 0,
+              "ease": "ease-out"
             },
             {
-              "t": 0.4,
-              "v": 4
+              "t": 0.32,
+              "v": 7,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.66,
+              "v": -2.6,
+              "ease": "ease-in-out"
             },
             {
               "t": 1,
-              "v": 0
+              "v": 0,
+              "ease": "ease-in-out"
+            }
+          ]
+        },
+        {
+          "node": "clapper",
+          "prop": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0,
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.4,
+              "v": 8.4,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.74,
+              "v": -3.12,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 1,
+              "v": 0,
+              "ease": "ease-in-out"
             }
           ]
         }
@@ -64,7 +102,7 @@
     },
     {
       "trigger": "click",
-      "duration": 800,
+      "duration": 850,
       "id": "ring",
       "tracks": [
         {
@@ -73,68 +111,99 @@
           "keys": [
             {
               "t": 0,
-              "v": 0
+              "v": 0,
+              "ease": "ease-out"
             },
             {
-              "t": 0.1,
-              "v": -2
+              "t": 0.08,
+              "v": -2.5,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.28,
-              "v": 7
+              "t": 0.2,
+              "v": 8,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.5,
-              "v": -4.9
+              "t": 0.33,
+              "v": -7.5,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.73,
-              "v": 3.15
+              "t": 0.46,
+              "v": 6,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.59,
+              "v": -4.5,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.72,
+              "v": 3,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.85,
+              "v": -1.4,
+              "ease": "ease-in-out"
             },
             {
               "t": 1,
-              "v": 0
+              "v": 0,
+              "ease": "ease-in-out"
             }
           ]
         },
         {
           "node": "clapper",
-          "prop": "translate",
+          "prop": "rotate",
           "keys": [
             {
-              "t": 0.2,
-              "v": [
-                0,
-                0
-              ]
+              "t": 0,
+              "v": 0,
+              "ease": "ease-out"
             },
             {
-              "t": 0.36,
-              "v": [
-                -1.8,
-                0
-              ]
+              "t": 0.13,
+              "v": -3.125,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.56,
-              "v": [
-                1.26,
-                0
-              ]
+              "t": 0.25,
+              "v": 10,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.76,
-              "v": [
-                -0.81,
-                0
-              ]
+              "t": 0.38,
+              "v": -9.375,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.51,
+              "v": 7.5,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.64,
+              "v": -5.625,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.77,
+              "v": 3.75,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.9,
+              "v": -1.75,
+              "ease": "ease-in-out"
             },
             {
               "t": 1,
-              "v": [
-                0,
-                0
-              ]
+              "v": 0,
+              "ease": "ease-in-out"
             }
           ]
         }
@@ -143,7 +212,7 @@
     },
     {
       "trigger": "hover",
-      "duration": 650,
+      "duration": 700,
       "id": "jingle",
       "tracks": [
         {
@@ -152,64 +221,69 @@
           "keys": [
             {
               "t": 0,
-              "v": 0
+              "v": 0,
+              "ease": "ease-out"
             },
             {
               "t": 0.2,
-              "v": 5
+              "v": 8,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.45,
-              "v": -3.5
+              "t": 0.42,
+              "v": -6,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.7,
-              "v": 2.25
+              "t": 0.62,
+              "v": 4,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.82,
+              "v": -1.6,
+              "ease": "ease-in-out"
             },
             {
               "t": 1,
-              "v": 0
+              "v": 0,
+              "ease": "ease-in-out"
             }
           ]
         },
         {
           "node": "clapper",
-          "prop": "translate",
+          "prop": "rotate",
           "keys": [
             {
-              "t": 0.06,
-              "v": [
-                0,
-                0
-              ]
+              "t": 0,
+              "v": 0,
+              "ease": "ease-out"
             },
             {
               "t": 0.26,
-              "v": [
-                -1.2,
-                0
-              ]
+              "v": 10,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.51,
-              "v": [
-                0.85,
-                0
-              ]
+              "t": 0.48,
+              "v": -7.5,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.76,
-              "v": [
-                -0.5,
-                0
-              ]
+              "t": 0.68,
+              "v": 5,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.88,
+              "v": -2,
+              "ease": "ease-in-out"
             },
             {
               "t": 1,
-              "v": [
-                0,
-                0
-              ]
+              "v": 0,
+              "ease": "ease-in-out"
             }
           ]
         }
@@ -218,7 +292,7 @@
     },
     {
       "trigger": "click",
-      "duration": 1300,
+      "duration": 1500,
       "id": "peal",
       "tracks": [
         {
@@ -227,97 +301,129 @@
           "keys": [
             {
               "t": 0,
-              "v": 0
+              "v": 0,
+              "ease": "ease-out"
             },
             {
               "t": 0.1,
-              "v": -3
+              "v": -4,
+              "ease": "ease-in-out"
             },
             {
               "t": 0.18,
-              "v": -3
+              "v": -4,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.3,
-              "v": 8
+              "t": 0.28,
+              "v": 8,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.44,
-              "v": -6.5
+              "t": 0.37,
+              "v": -8,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.58,
-              "v": 4.5
+              "t": 0.46,
+              "v": 8,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.72,
-              "v": -2.5
+              "t": 0.55,
+              "v": -7.5,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.88,
-              "v": 0
+              "t": 0.64,
+              "v": 6,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.73,
+              "v": -4.5,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.82,
+              "v": 3,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.91,
+              "v": -1.2,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 1,
+              "v": 0,
+              "ease": "ease-in-out"
             }
           ]
         },
         {
           "node": "clapper",
-          "prop": "translate",
+          "prop": "rotate",
           "keys": [
             {
               "t": 0,
-              "v": [
-                0,
-                0
-              ]
+              "v": 0,
+              "ease": "ease-out"
             },
             {
-              "t": 0.12,
-              "v": [
-                0.7,
-                0
-              ]
+              "t": 0.14,
+              "v": -5,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.2,
-              "v": [
-                0.7,
-                0
-              ]
+              "t": 0.22,
+              "v": -5,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.34,
-              "v": [
-                -2,
-                0
-              ]
+              "t": 0.32,
+              "v": 10,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.48,
-              "v": [
-                1.7,
-                0
-              ]
+              "t": 0.41,
+              "v": -10,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.62,
-              "v": [
-                -1.2,
-                0
-              ]
+              "t": 0.5,
+              "v": 10,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.76,
-              "v": [
-                0.7,
-                0
-              ]
+              "t": 0.59,
+              "v": -9.375,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.92,
-              "v": [
-                0,
-                0
-              ]
+              "t": 0.68,
+              "v": 7.5,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.77,
+              "v": -5.625,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.86,
+              "v": 3.75,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.95,
+              "v": -1.5,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 1,
+              "v": 0,
+              "ease": "ease-in-out"
             }
           ]
         },
@@ -326,12 +432,24 @@
           "prop": "draw",
           "keys": [
             {
-              "t": 0.28,
-              "v": 0
+              "t": 0.31,
+              "v": 0,
+              "ease": "ease-out"
             },
             {
-              "t": 0.38,
-              "v": 1
+              "t": 0.36,
+              "v": 1,
+              "ease": "hold"
+            },
+            {
+              "t": 0.49,
+              "v": 0,
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.54,
+              "v": 1,
+              "ease": "hold"
             }
           ]
         },
@@ -340,23 +458,49 @@
           "prop": "opacity",
           "keys": [
             {
-              "t": 0.27,
+              "t": 0,
+              "v": 0,
+              "ease": "hold"
+            },
+            {
+              "t": 0.31,
               "v": 0,
               "ease": "linear"
             },
             {
-              "t": 0.29,
+              "t": 0.32,
               "v": 1,
               "ease": "linear"
             },
             {
-              "t": 0.42,
+              "t": 0.39,
               "v": 1,
               "ease": "linear"
             },
             {
-              "t": 0.52,
-              "v": 0
+              "t": 0.45,
+              "v": 0,
+              "ease": "hold"
+            },
+            {
+              "t": 0.49,
+              "v": 0,
+              "ease": "linear"
+            },
+            {
+              "t": 0.5,
+              "v": 1,
+              "ease": "linear"
+            },
+            {
+              "t": 0.57,
+              "v": 1,
+              "ease": "linear"
+            },
+            {
+              "t": 0.63,
+              "v": 0,
+              "ease": "hold"
             }
           ]
         },
@@ -365,16 +509,41 @@
           "prop": "translate",
           "keys": [
             {
-              "t": 0.28,
+              "t": 0.31,
               "v": [
                 0,
                 0
-              ]
+              ],
+              "ease": "ease-out"
             },
             {
-              "t": 0.5,
+              "t": 0.45,
               "v": [
                 -0.8,
+                0
+              ],
+              "ease": "hold"
+            },
+            {
+              "t": 0.49,
+              "v": [
+                0,
+                0
+              ],
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.63,
+              "v": [
+                -0.8,
+                0
+              ],
+              "ease": "hold"
+            },
+            {
+              "t": 1,
+              "v": [
+                0,
                 0
               ]
             }
@@ -385,12 +554,24 @@
           "prop": "draw",
           "keys": [
             {
-              "t": 0.42,
-              "v": 0
+              "t": 0.4,
+              "v": 0,
+              "ease": "ease-out"
             },
             {
-              "t": 0.52,
-              "v": 1
+              "t": 0.45,
+              "v": 1,
+              "ease": "hold"
+            },
+            {
+              "t": 0.58,
+              "v": 0,
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.63,
+              "v": 1,
+              "ease": "hold"
             }
           ]
         },
@@ -399,23 +580,49 @@
           "prop": "opacity",
           "keys": [
             {
-              "t": 0.41,
+              "t": 0,
+              "v": 0,
+              "ease": "hold"
+            },
+            {
+              "t": 0.4,
               "v": 0,
               "ease": "linear"
             },
             {
-              "t": 0.43,
+              "t": 0.41,
               "v": 1,
               "ease": "linear"
             },
             {
-              "t": 0.56,
+              "t": 0.48,
+              "v": 1,
+              "ease": "linear"
+            },
+            {
+              "t": 0.54,
+              "v": 0,
+              "ease": "hold"
+            },
+            {
+              "t": 0.58,
+              "v": 0,
+              "ease": "linear"
+            },
+            {
+              "t": 0.59,
               "v": 1,
               "ease": "linear"
             },
             {
               "t": 0.66,
-              "v": 0
+              "v": 1,
+              "ease": "linear"
+            },
+            {
+              "t": 0.72,
+              "v": 0,
+              "ease": "hold"
             }
           ]
         },
@@ -424,16 +631,41 @@
           "prop": "translate",
           "keys": [
             {
-              "t": 0.42,
+              "t": 0.4,
               "v": [
                 0,
                 0
-              ]
+              ],
+              "ease": "ease-out"
             },
             {
-              "t": 0.64,
+              "t": 0.54,
               "v": [
                 0.8,
+                0
+              ],
+              "ease": "hold"
+            },
+            {
+              "t": 0.58,
+              "v": [
+                0,
+                0
+              ],
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.72,
+              "v": [
+                0.8,
+                0
+              ],
+              "ease": "hold"
+            },
+            {
+              "t": 1,
+              "v": [
+                0,
                 0
               ]
             }

@@ -32,8 +32,8 @@
   "clips": [
     {
       "trigger": "hover",
-      "duration": 400,
-      "id": "notch",
+      "duration": 450,
+      "id": "tick",
       "tracks": [
         {
           "node": "teeth",
@@ -44,7 +44,7 @@
               "v": 0
             },
             {
-              "t": 1,
+              "t": 0.75,
               "v": 45
             }
           ]
@@ -54,8 +54,8 @@
     },
     {
       "trigger": "click",
-      "duration": 700,
-      "id": "turn",
+      "duration": 850,
+      "id": "wind",
       "tracks": [
         {
           "node": "teeth",
@@ -66,11 +66,15 @@
               "v": 0
             },
             {
-              "t": 0.1,
-              "v": -3
+              "t": 0.32,
+              "v": 45
             },
             {
-              "t": 0.8,
+              "t": 0.46,
+              "v": 45
+            },
+            {
+              "t": 0.78,
               "v": 90
             }
           ]
@@ -80,15 +84,32 @@
           "prop": "scale",
           "keys": [
             {
-              "t": 0.75,
-              "v": 1
+              "t": 0.26,
+              "v": 1,
+              "ease": "ease-out"
             },
             {
-              "t": 0.85,
-              "v": 1.1
+              "t": 0.34,
+              "v": 0.85,
+              "ease": "ease-in-out"
             },
             {
-              "t": 1,
+              "t": 0.46,
+              "v": 1,
+              "ease": "linear"
+            },
+            {
+              "t": 0.72,
+              "v": 1,
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.8,
+              "v": 0.85,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.92,
               "v": 1
             }
           ]
@@ -98,7 +119,7 @@
     },
     {
       "trigger": "hover",
-      "duration": 600,
+      "duration": 700,
       "id": "crank",
       "tracks": [
         {
@@ -108,10 +129,19 @@
             {
               "t": 0,
               "v": 0,
-              "ease": "ease-in-out"
+              "ease": "ease-out"
             },
             {
-              "t": 0.8,
+              "t": 0.18,
+              "v": -8,
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.28,
+              "v": -8
+            },
+            {
+              "t": 0.78,
               "v": 45
             }
           ]
@@ -121,15 +151,27 @@
           "prop": "scale",
           "keys": [
             {
-              "t": 0.72,
-              "v": 1
+              "t": 0,
+              "v": 1,
+              "ease": "ease-out"
             },
             {
-              "t": 0.84,
-              "v": 1.1
+              "t": 0.18,
+              "v": 0.88,
+              "ease": "ease-out"
             },
             {
-              "t": 1,
+              "t": 0.28,
+              "v": 0.88,
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.74,
+              "v": 1.1,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.9,
               "v": 1
             }
           ]
@@ -139,8 +181,8 @@
     },
     {
       "trigger": "click",
-      "duration": 1200,
-      "id": "spin",
+      "duration": 1500,
+      "id": "whirr",
       "tracks": [
         {
           "node": "teeth",
@@ -149,15 +191,20 @@
             {
               "t": 0,
               "v": 0,
-              "ease": "linear"
+              "ease": "ease-out"
             },
             {
-              "t": 0.15,
-              "v": 0,
+              "t": 0.12,
+              "v": -12,
+              "ease": "ease-out"
+            },
+            {
+              "t": 0.22,
+              "v": -12,
               "ease": "ease-in-out"
             },
             {
-              "t": 0.75,
+              "t": 0.82,
               "v": 360
             }
           ]
@@ -168,19 +215,28 @@
           "keys": [
             {
               "t": 0,
-              "v": 1
+              "v": 1,
+              "ease": "ease-out"
             },
             {
               "t": 0.12,
-              "v": 0.85
+              "v": 0.82,
+              "ease": "ease-out"
             },
             {
-              "t": 0.66,
-              "v": 0.85
+              "t": 0.22,
+              "v": 0.82,
+              "ease": "ease-in-out"
             },
             {
-              "t": 0.78,
-              "v": 1.15
+              "t": 0.5,
+              "v": 1.15,
+              "ease": "ease-in-out"
+            },
+            {
+              "t": 0.82,
+              "v": 1.05,
+              "ease": "ease-out"
             },
             {
               "t": 0.92,
