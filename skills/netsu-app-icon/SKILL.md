@@ -1,6 +1,6 @@
 ---
 name: netsu-app-icon
-description: Use when the user asks for an application icon, app icon, app logo, launcher icon, favicon or the icon of a project or product in NetsuIcon (the netsuicon MCP server) — to find ideas for it, design or redesign it, make it unique, refine it, test it at small sizes and on iOS, macOS and Android, or export its .ico, .icns, PNG and Android files. Do NOT use for interface icons (toolbar, buttons, 24 units), for animating an icon (netsu-icon-motion), or for wordmarks, letterheads and brand guidelines.
+description: Use when the user asks for an application icon, app icon, app logo, launcher icon, favicon or the icon of a project or product in NetsuIcon (the netsuicon MCP server) — to find ideas for it, design or redesign it, make it unique, refine it, test it at small sizes and on iOS, macOS and Android, or export its .ico, .icns, PNG and Android files. Do NOT use for interface icons of toolbars and buttons (netsu-icon-draw), for animating an icon (netsu-icon-motion), for previewing it in the real Windows taskbar (netsu-taskbar-preview), or for wordmarks, letterheads and brand guidelines.
 argument-hint: "<app name or brief>"
 ---
 

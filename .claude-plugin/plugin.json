@@ -1,0 +1,14 @@
+{
+  "name": "netsuicon",
+  "version": "0.2.0",
+  "description": "Draw, animate and ship icons with an agent: skills to draw interface icons, animate them and design application icons, and the NetsuIcon MCP server they use.",
+  "author": {
+    "name": "Netsuma",
+    "url": "https://github.com/NetsumaInfo"
+  },
+  "homepage": "https://github.com/NetsumaInfo/NetsuIcon",
+  "repository": "https://github.com/NetsumaInfo/NetsuIcon",
+  "license": "MIT",
+  "keywords": ["icons", "svg", "animation", "mcp", "app-icon"],
+  "skills": "./skills/"
+}

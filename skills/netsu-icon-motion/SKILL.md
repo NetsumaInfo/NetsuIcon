@@ -1,6 +1,6 @@
 ---
 name: netsu-icon-motion
-description: Use when the user asks to animate an icon, add a hover, click, on/off, loading or entrance animation to an icon, make an icon move, react, switch on and off or come alive, make an animation subtler or more expressive, redo, fix or retime an icon's animation, or animate every icon of a pack, in NetsuIcon (the netsuicon MCP server). Do NOT use for drawing, redrawing or recolouring an icon or a pack, for motion of interface parts such as menus, buttons, spinners, dialogs and page transitions (netsu-peccable), or for Lottie, After Effects and video.
+description: Use when the user asks to animate an icon, add a hover, click, on/off, loading or entrance animation to an icon, make an icon move, react, switch on and off or come alive, make an animation subtler or more expressive, redo, fix or retime an icon's animation, or animate every icon of a pack, in NetsuIcon (the netsuicon MCP server). Do NOT use for drawing, redrawing or recolouring an icon or a pack (netsu-icon-draw), for motion of interface parts such as menus, buttons, spinners, dialogs and page transitions (netsu-peccable), or for Lottie, After Effects and video.
 argument-hint: "<icon or pack> [subtle|expressive]"
 ---
 
@@ -20,8 +20,9 @@ that hints, a press that does.
 
 ## Procedure
 
-1. **Read.** `list_icons` with the `pack`: its `feel`, limits and manner in use win over every
-   number here. Then `get_icon`; with `"clips":"ids"` when you only add clips. Clips already
+1. **Read.** `list_icons` with the `pack`. One order of precedence, used everywhere in this
+   skill: how the thing itself works beats the pack's `feel`, and the `feel` beats every number
+   on this page. A spring lock keeps its overshoot in a pack that says no bounce. Then `get_icon`; with `"clips":"ids"` when you only add clips. Clips already
    there: `look` with `clip: "*"` before editing, and judge each against your nine lines, not
    against its row. A clip fits when its frames show what drives the thing; keep it, with its
    id. Rewrite the others; there is no undo, so when the user did not ask to redo them, name
@@ -148,9 +149,8 @@ that hints, a press that does.
 7. **In a pack**, once at the end: `look_pack` with `trigger: "click"`, the `manner` you wrote
    and `t: 0.4`. Same verb, same movement as its neighbours; vary the size, not the idea. (A
    turning icon may sit on its rest picture at that moment.)
-   Bring the clips inside the advice; keep a departure only when the thing needs it. The `feel`
-   wins over this page's habits (no bounce: `ease-out` instead of an overshoot); the works of
-   the thing win over the feel for its own icon.
+   Bring the clips inside the advice; keep a departure only when the thing needs it, under the
+   order of precedence from step 1.
 
 8. **Report**, six lines an icon at most: Driven and Made of in a few words, the type and what
    you assumed, the clips, departures kept. On their own lines: what the frames of `look` showed,

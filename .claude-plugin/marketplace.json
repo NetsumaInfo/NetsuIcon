@@ -1,0 +1,17 @@
+{
+  "name": "netsuicon",
+  "owner": {
+    "name": "Netsuma",
+    "url": "https://github.com/NetsumaInfo"
+  },
+  "metadata": {
+    "description": "NetsuIcon: animated icons made by an agent, through MCP."
+  },
+  "plugins": [
+    {
+      "name": "netsuicon",
+      "source": "./",
+      "description": "Skills to draw interface icons, animate them and design application icons, and the NetsuIcon MCP server they use."
+    }
+  ]
+}
