@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
-import { demo, exportCss, proof, resolve, review, type DemoOptions, type IconDoc } from '@netsuicon/core';
+import { demo, exportCss, onPlatform, resolve, review, type DemoOptions, type IconDoc, type Platform } from '@netsuicon/core';
 import { Store } from '../src/store';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -155,14 +155,35 @@ function reviewPicture(): Buffer {
   return Buffer.from(new Resvg(sheet.svg, { fitTo: { mode: 'width', value: sheet.width }, font: { loadSystemFonts: true } }).render().asPng());
 }
 
-/** The example application icon as `proof` draws it: each platform's cut, a dark screen, no colour, blurred, small. */
-function proofPicture(): Buffer {
-  const sheet = proof(store.read('spark-app'));
-  return Buffer.from(new Resvg(sheet.svg, { fitTo: { mode: 'width', value: sheet.width } }).render().asPng());
+const TILE = 160;
+const GAP = 16;
+
+/** The icon of this project as iOS, macOS and Android cut it, on a dark screen, then at 64, 32 and 16 px. */
+function appIconsPicture(): Buffer {
+  const source = fs.readFileSync(path.join(here, '../../mascot/netsuicon-app-icon.svg'), 'utf8');
+  // Drawn once as a picture: its blurs would cost minutes if each tile drew them again.
+  const png = new Resvg(source, { fitTo: { mode: 'width', value: 512 } }).render().asPng();
+  const inner = `<image href="data:image/png;base64,${Buffer.from(png).toString('base64')}" width="1024" height="1024"/>`;
+  const doc = { name: 'netsuicon', size: 1024 } as IconDoc;
+  const cut = (platform: Platform, x: number, y: number, side: number): string =>
+    onPlatform(doc, platform, inner).replace('<svg ', `<svg x="${x}" y="${y}" `).replace(/ width="1024" height="1024"/, ` width="${side}" height="${side}"`);
+  const at = (column: number): number => GAP + column * (TILE + GAP);
+  const tiles = [
+    ...(['ios', 'macos', 'android'] as const).map((platform, column) => cut(platform, at(column), GAP, TILE)),
+    `<rect x="${at(3) - GAP / 2}" y="0" width="${2 * (TILE + GAP) + GAP / 2}" height="${TILE + 2 * GAP}" rx="16" fill="${PAPER}"/>`,
+    cut('ios', at(3), GAP, TILE),
+    cut('ios', at(4), GAP + (TILE - 64) / 2, 64),
+    cut('ios', at(4) + 76, GAP + (TILE - 32) / 2, 32),
+    cut('ios', at(4) + 120, GAP + (TILE - 16) / 2, 16),
+  ];
+  const width = 5 * (TILE + GAP) + GAP;
+  const height = TILE + 2 * GAP;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${tiles.join('')}</svg>`;
+  return Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: width * 2 } }).render().asPng());
 }
 
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(path.join(out, 'proof.png'), proofPicture());
+fs.writeFileSync(path.join(out, 'app-icons.png'), appIconsPicture());
 fs.writeFileSync(path.join(out, 'review.png'), reviewPicture());
 fs.writeFileSync(path.join(out, 'logo.svg'), readmeLogo());
 for (const [name, { cells, columns }] of Object.entries(FIGURES)) {
