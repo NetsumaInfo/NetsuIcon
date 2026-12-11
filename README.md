@@ -94,7 +94,7 @@ A pack holds the icons of one application: a style, a palette of named colours, 
 
 <img src="docs/images/app-icons.png" width="896" alt="The NetsuIcon icon as iOS, macOS and Android cut it, on a dark screen, then at 64, 32 and 16 pixels">
 
-Application icons are drawn full bleed on 1024 units, and each platform cuts its own shape, as above with the icon of this project. `proof` tests one in a single picture: every platform, a dark screen, no colour, blurred, 64 to 16 px, and the three logos it looks most like in a library of 1,432. `export_app` writes the files of iOS, macOS (`.icns`), Windows (`.ico`), Android (adaptive, round and monochrome layers) and the web.
+Application icons are drawn full bleed on 1024 units, and each platform cuts its own shape, as above with the icon of this project. A shape can be blurred, for a glow, and clipped by a path. `proof` tests one in a single picture: every platform, a dark screen, no colour, blurred, 64 to 16 px, and the three logos it looks most like in a library of 1,432. `export_app` writes the files of iOS, macOS (`.icns`), Windows (`.ico`), Android (adaptive, round and monochrome layers) and the web.
 
 The library comes from [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill). Its logos are trademarks of their owners: `pnpm --filter @netsuicon/server library` downloads them, and they are never committed.
 
@@ -111,6 +111,10 @@ A pack opens on its **Sheet**: every icon alive, with its type. **Every hover** 
 <img src="docs/images/app-icon.png" alt="The trash icon open in the app, at rest, with its four animations listed on the right">
 
 An icon opens on its stage. **Live**, it answers the pointer and the click as in a real page; otherwise one animation replays, with a scrubber. **Code** gives the animated SVG, the React component and the document, to copy or download.
+
+<img src="docs/images/app-application.png" alt="The NetsuRush application icon open in the app: the mascot with its cyan glow in front of a yellow film strip, and the same icon at its real sizes in the corner">
+
+An application icon opens the same way. NetsuIcon, NetsuRush and NetsuBoard are here as real icons, brought in from their SVG with `import_svg`: glow, gradients and clips included.
 
 A dot marks the icons the agent changed a moment ago. <kbd>/</kbd> goes to the filter. The app speaks English and French.
 
@@ -131,7 +135,7 @@ When the system asks for reduced motion, the SVG stops moving and a switch still
 ## Limits
 
 - No drawing by hand and no chat inside the app: everything happens in your code editor.
-- `import_svg` leaves out masks, gradients, text and skewed transforms, and says so.
+- `import_svg` leaves out masks, text, filters other than a plain blur, and skewed transforms, and says so.
 - No Lottie, no path morphing, and no GIF on purpose: the preview is the exported file.
 - The agents judge motion on still frames. Expect to retouch the rhythm by eye.
 

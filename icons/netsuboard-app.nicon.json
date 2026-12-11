@@ -1,0 +1,684 @@
+{
+  "version": 1,
+  "name": "netsuboard-app",
+  "mode": "app",
+  "size": 1024,
+  "nodes": [
+    {
+      "type": "path",
+      "id": "path",
+      "d": "M215 70 Q512 230 810 70",
+      "fill": "none",
+      "stroke": "#03070c",
+      "strokeWidth": 56,
+      "linecap": "round"
+    },
+    {
+      "type": "path",
+      "id": "path-2",
+      "d": "M215 70 Q512 230 810 70",
+      "fill": "none",
+      "stroke": "#ffd23d",
+      "strokeWidth": 34,
+      "linecap": "round"
+    },
+    {
+      "type": "group",
+      "id": "group",
+      "children": [
+        {
+          "type": "rect",
+          "id": "rect",
+          "x": 0,
+          "y": 70,
+          "width": 460,
+          "height": 500,
+          "rx": 26,
+          "fill": "#f4f7fb",
+          "stroke": "#03070c",
+          "strokeWidth": 18
+        },
+        {
+          "type": "rect",
+          "id": "rect-2",
+          "x": 40,
+          "y": 110,
+          "width": 380,
+          "height": 330,
+          "rx": 10,
+          "fill": "#ff4f8b"
+        }
+      ],
+      "rotate": -14,
+      "origin": [
+        230,
+        300
+      ]
+    },
+    {
+      "type": "group",
+      "id": "group-2",
+      "children": [
+        {
+          "type": "rect",
+          "id": "rect-3",
+          "x": 570,
+          "y": 70,
+          "width": 460,
+          "height": 500,
+          "rx": 26,
+          "fill": "#f4f7fb",
+          "stroke": "#03070c",
+          "strokeWidth": 18
+        },
+        {
+          "type": "rect",
+          "id": "rect-4",
+          "x": 610,
+          "y": 110,
+          "width": 380,
+          "height": 330,
+          "rx": 10,
+          "fill": "#ff7a3d"
+        }
+      ],
+      "rotate": 14,
+      "origin": [
+        800,
+        300
+      ]
+    },
+    {
+      "type": "circle",
+      "id": "circle",
+      "cx": 215,
+      "cy": 70,
+      "r": 52,
+      "fill": "#ffd23d",
+      "stroke": "#03070c",
+      "strokeWidth": 16
+    },
+    {
+      "type": "circle",
+      "id": "circle-2",
+      "cx": 810,
+      "cy": 70,
+      "r": 52,
+      "fill": "#ffd23d",
+      "stroke": "#03070c",
+      "strokeWidth": 16
+    },
+    {
+      "type": "group",
+      "id": "group-22",
+      "children": [
+        {
+          "type": "group",
+          "id": "group-21",
+          "children": [
+            {
+              "type": "group",
+              "id": "group-20",
+              "children": [
+                {
+                  "type": "group",
+                  "id": "mascot",
+                  "children": [
+                    {
+                      "type": "group",
+                      "id": "glow",
+                      "children": [
+                        {
+                          "type": "group",
+                          "id": "group-3",
+                          "children": [
+                            {
+                              "type": "group",
+                              "id": "group-4",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "hair-shape",
+                                  "d": "M13 89 Q35 76 57.5 85.5 Q54.5 70 56.5 55.5 Q77.5 61 90 71 Q82.25 48 93.5 25 Q128.5 35.25 145.5 64.5 Q166.75 38.5 201 40.5 C199 60 184 74 189 85 Q213 76 236.5 83.5 Q221.25 101.75 213 109 Q226 114.5 237 123 Q222 133 207 137 L203.5 132.5 Q200 146 196.5 159 C192 145 172 120 155.5 109 C149 122 136 142 120.5 156.5 C104 142 94.5 123 92 117 C78 124 56 140 48 163 Q44 152 42 141 Q30 143.5 22 135.5 Q30 127 37 122.5 Q13 106.25 13 89 Z"
+                                }
+                              ],
+                              "strokeWidth": 24
+                            },
+                            {
+                              "type": "group",
+                              "id": "group-5",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "visor-shape",
+                                  "d": "M44.5 176.5 C49 177 53 183 58 187.5 C63 192 72 194.25 84 194.25 L160.5 194.25 C172.5 194.25 181.5 192 186.5 187.5 C191.5 183 195.5 177 200 176.5 L200 205 C192.5 216 176.5 226.5 160.5 231 C145 234 99.5 234 84 231 C68 226.5 52 216 44.5 205 Z"
+                                }
+                              ],
+                              "strokeWidth": 18
+                            },
+                            {
+                              "type": "group",
+                              "id": "group-6",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "ear-l-cap",
+                                  "d": "M29.75 157 L23 158.5 L18.5 165 L18.5 184 L22.5 190 L29.75 192 Z",
+                                  "fill": "url(#cap-shine-l)"
+                                }
+                              ],
+                              "strokeWidth": 18
+                            },
+                            {
+                              "type": "group",
+                              "id": "group-7",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "ear-r-cap",
+                                  "d": "M214.75 157 L221.5 158.5 L226 165 L226 184 L222 190 L214.75 192 Z",
+                                  "fill": "url(#cap-shine-r)"
+                                }
+                              ],
+                              "strokeWidth": 18
+                            }
+                          ],
+                          "opacity": 0.4,
+                          "blur": 3.5
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-8",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "hair-shape-2",
+                              "d": "M13 89 Q35 76 57.5 85.5 Q54.5 70 56.5 55.5 Q77.5 61 90 71 Q82.25 48 93.5 25 Q128.5 35.25 145.5 64.5 Q166.75 38.5 201 40.5 C199 60 184 74 189 85 Q213 76 236.5 83.5 Q221.25 101.75 213 109 Q226 114.5 237 123 Q222 133 207 137 L203.5 132.5 Q200 146 196.5 159 C192 145 172 120 155.5 109 C149 122 136 142 120.5 156.5 C104 142 94.5 123 92 117 C78 124 56 140 48 163 Q44 152 42 141 Q30 143.5 22 135.5 Q30 127 37 122.5 Q13 106.25 13 89 Z"
+                            }
+                          ],
+                          "strokeWidth": 19
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-9",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "visor-shape-2",
+                              "d": "M44.5 176.5 C49 177 53 183 58 187.5 C63 192 72 194.25 84 194.25 L160.5 194.25 C172.5 194.25 181.5 192 186.5 187.5 C191.5 183 195.5 177 200 176.5 L200 205 C192.5 216 176.5 226.5 160.5 231 C145 234 99.5 234 84 231 C68 226.5 52 216 44.5 205 Z"
+                            }
+                          ],
+                          "strokeWidth": 12.5
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-10",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "ear-l-cap-2",
+                              "d": "M29.75 157 L23 158.5 L18.5 165 L18.5 184 L22.5 190 L29.75 192 Z",
+                              "fill": "url(#cap-shine-l)"
+                            }
+                          ],
+                          "strokeWidth": 13
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-11",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "ear-r-cap-2",
+                              "d": "M214.75 157 L221.5 158.5 L226 165 L226 184 L222 190 L214.75 192 Z",
+                              "fill": "url(#cap-shine-r)"
+                            }
+                          ],
+                          "strokeWidth": 13
+                        }
+                      ],
+                      "fill": "#02e3f0",
+                      "stroke": "#02e3f0"
+                    },
+                    {
+                      "type": "group",
+                      "id": "group-12",
+                      "children": [
+                        {
+                          "type": "group",
+                          "id": "group-13",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "hair-shape-3",
+                              "d": "M13 89 Q35 76 57.5 85.5 Q54.5 70 56.5 55.5 Q77.5 61 90 71 Q82.25 48 93.5 25 Q128.5 35.25 145.5 64.5 Q166.75 38.5 201 40.5 C199 60 184 74 189 85 Q213 76 236.5 83.5 Q221.25 101.75 213 109 Q226 114.5 237 123 Q222 133 207 137 L203.5 132.5 Q200 146 196.5 159 C192 145 172 120 155.5 109 C149 122 136 142 120.5 156.5 C104 142 94.5 123 92 117 C78 124 56 140 48 163 Q44 152 42 141 Q30 143.5 22 135.5 Q30 127 37 122.5 Q13 106.25 13 89 Z"
+                            }
+                          ],
+                          "strokeWidth": 14
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-14",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "visor-shape-3",
+                              "d": "M44.5 176.5 C49 177 53 183 58 187.5 C63 192 72 194.25 84 194.25 L160.5 194.25 C172.5 194.25 181.5 192 186.5 187.5 C191.5 183 195.5 177 200 176.5 L200 205 C192.5 216 176.5 226.5 160.5 231 C145 234 99.5 234 84 231 C68 226.5 52 216 44.5 205 Z"
+                            }
+                          ],
+                          "strokeWidth": 8
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-15",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "ear-l-cap-3",
+                              "d": "M29.75 157 L23 158.5 L18.5 165 L18.5 184 L22.5 190 L29.75 192 Z",
+                              "fill": "url(#cap-shine-l)"
+                            }
+                          ],
+                          "strokeWidth": 8.5
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-16",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "ear-r-cap-3",
+                              "d": "M214.75 157 L221.5 158.5 L226 165 L226 184 L222 190 L214.75 192 Z",
+                              "fill": "url(#cap-shine-r)"
+                            }
+                          ],
+                          "strokeWidth": 8.5
+                        }
+                      ],
+                      "fill": "#03070c",
+                      "stroke": "#03070c"
+                    },
+                    {
+                      "type": "group",
+                      "id": "ear-l",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "path-3",
+                          "d": "M18 164 L20 152 L30.5 147.5 L30.5 158 Z",
+                          "fill": "#03070c"
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-4",
+                          "d": "M29.75 157 L33 150 L41 150 L49 162 L49 176 L44.5 176 L44.5 203 L29.75 198.5 Z",
+                          "fill": "#cdcbcc"
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-5",
+                          "d": "M33.5 157 L36 153 L40 153 L36.5 160 Z",
+                          "fill": "#eceaeb",
+                          "stroke": "none"
+                        },
+                        {
+                          "type": "path",
+                          "id": "ear-l-cap-4",
+                          "d": "M29.75 157 L23 158.5 L18.5 165 L18.5 184 L22.5 190 L29.75 192 Z",
+                          "fill": "url(#cap-shine-l)"
+                        }
+                      ],
+                      "stroke": "#03070c",
+                      "strokeWidth": 5.5
+                    },
+                    {
+                      "type": "group",
+                      "id": "ear-r",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "path-6",
+                          "d": "M214.75 157 L211.5 150 L203.5 150 L195.5 162 L195.5 176 L200 176 L200 203 L214.75 198.5 Z",
+                          "fill": "#cdcbcc"
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-7",
+                          "d": "M211 157 L208.5 153 L204.5 153 L208 160 Z",
+                          "fill": "#eceaeb",
+                          "stroke": "none"
+                        },
+                        {
+                          "type": "path",
+                          "id": "ear-r-cap-4",
+                          "d": "M214.75 157 L221.5 158.5 L226 165 L226 184 L222 190 L214.75 192 Z",
+                          "fill": "url(#cap-shine-r)"
+                        }
+                      ],
+                      "stroke": "#03070c",
+                      "strokeWidth": 5.5
+                    },
+                    {
+                      "type": "group",
+                      "id": "face",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "path-8",
+                          "d": "M44 180 C44 118 88 104 122 104 C156 104 200 118 200 180 L200 196 L44 196 Z",
+                          "fill": "#fdecce"
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-17",
+                          "children": [
+                            {
+                              "type": "group",
+                              "id": "group-18",
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "hair-shape-4",
+                                  "d": "M13 89 Q35 76 57.5 85.5 Q54.5 70 56.5 55.5 Q77.5 61 90 71 Q82.25 48 93.5 25 Q128.5 35.25 145.5 64.5 Q166.75 38.5 201 40.5 C199 60 184 74 189 85 Q213 76 236.5 83.5 Q221.25 101.75 213 109 Q226 114.5 237 123 Q222 133 207 137 L203.5 132.5 Q200 146 196.5 159 C192 145 172 120 155.5 109 C149 122 136 142 120.5 156.5 C104 142 94.5 123 92 117 C78 124 56 140 48 163 Q44 152 42 141 Q30 143.5 22 135.5 Q30 127 37 122.5 Q13 106.25 13 89 Z"
+                                }
+                              ],
+                              "fill": "none",
+                              "stroke": "#f7cf9f",
+                              "strokeWidth": 22,
+                              "blur": 1.8
+                            }
+                          ],
+                          "clip": "M44 180 C44 118 88 104 122 104 C156 104 200 118 200 180 L200 196 L44 196 Z"
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-9",
+                          "d": "M48 159 C47.5 167 48.5 174 51 180 M196.5 159 C197 167 196 174 193.5 180",
+                          "fill": "none",
+                          "stroke": "#03070c",
+                          "strokeWidth": 8.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "id": "eye-l",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "ellipse",
+                          "cx": 84.5,
+                          "cy": 171.5,
+                          "rx": 26,
+                          "ry": 28,
+                          "fill": "#ffffff",
+                          "opacity": 0.8,
+                          "blur": 1.8
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "ellipse-2",
+                          "cx": 84.5,
+                          "cy": 171.5,
+                          "rx": 24.5,
+                          "ry": 26.5,
+                          "fill": "#ffffff",
+                          "stroke": "#efd3b0",
+                          "strokeWidth": 1.2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "id": "eye-r",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "ellipse-3",
+                          "cx": 160,
+                          "cy": 171.5,
+                          "rx": 26,
+                          "ry": 28,
+                          "fill": "#ffffff",
+                          "opacity": 0.8,
+                          "blur": 1.8
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "ellipse-4",
+                          "cx": 160,
+                          "cy": 171.5,
+                          "rx": 24.5,
+                          "ry": 26.5,
+                          "fill": "#ffffff",
+                          "stroke": "#efd3b0",
+                          "strokeWidth": 1.2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "id": "pupil-l",
+                      "children": [
+                        {
+                          "type": "circle",
+                          "id": "circle-3",
+                          "cx": 87.5,
+                          "cy": 169.75,
+                          "r": 14.6,
+                          "fill": "#03070c"
+                        },
+                        {
+                          "type": "circle",
+                          "id": "circle-4",
+                          "cx": 92.5,
+                          "cy": 164,
+                          "r": 3.6,
+                          "fill": "#ffffff"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "id": "pupil-r",
+                      "children": [
+                        {
+                          "type": "circle",
+                          "id": "circle-5",
+                          "cx": 157,
+                          "cy": 169.75,
+                          "r": 14.6,
+                          "fill": "#03070c"
+                        },
+                        {
+                          "type": "circle",
+                          "id": "circle-6",
+                          "cx": 162,
+                          "cy": 164,
+                          "r": 3.6,
+                          "fill": "#ffffff"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "group",
+                      "id": "visor",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "visor-shape-4",
+                          "d": "M44.5 176.5 C49 177 53 183 58 187.5 C63 192 72 194.25 84 194.25 L160.5 194.25 C172.5 194.25 181.5 192 186.5 187.5 C191.5 183 195.5 177 200 176.5 L200 205 C192.5 216 176.5 226.5 160.5 231 C145 234 99.5 234 84 231 C68 226.5 52 216 44.5 205 Z"
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-10",
+                          "d": "M64 200 C82 200.5 162.5 200.5 180.5 200",
+                          "fill": "none",
+                          "stroke": "#e2e0e0",
+                          "strokeWidth": 2.5
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-11",
+                          "d": "M52 204 Q60 213.5 76 218",
+                          "fill": "none",
+                          "stroke": "#f4f3f3",
+                          "strokeWidth": 3
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-12",
+                          "d": "M192.5 204 Q184.5 213.5 168.5 218",
+                          "fill": "none",
+                          "stroke": "#f4f3f3",
+                          "strokeWidth": 3
+                        }
+                      ],
+                      "fill": "#cdcbcc",
+                      "stroke": "#03070c",
+                      "strokeWidth": 6
+                    },
+                    {
+                      "type": "path",
+                      "id": "mouth",
+                      "d": "M86.5 222 L109.5 222 L116 209.25 L128.5 209.25 L135 222 L158 222",
+                      "fill": "none",
+                      "stroke": "#03070c",
+                      "strokeWidth": 4
+                    },
+                    {
+                      "type": "group",
+                      "id": "hair",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "hair-shape-5",
+                          "d": "M13 89 Q35 76 57.5 85.5 Q54.5 70 56.5 55.5 Q77.5 61 90 71 Q82.25 48 93.5 25 Q128.5 35.25 145.5 64.5 Q166.75 38.5 201 40.5 C199 60 184 74 189 85 Q213 76 236.5 83.5 Q221.25 101.75 213 109 Q226 114.5 237 123 Q222 133 207 137 L203.5 132.5 Q200 146 196.5 159 C192 145 172 120 155.5 109 C149 122 136 142 120.5 156.5 C104 142 94.5 123 92 117 C78 124 56 140 48 163 Q44 152 42 141 Q30 143.5 22 135.5 Q30 127 37 122.5 Q13 106.25 13 89 Z"
+                        },
+                        {
+                          "type": "path",
+                          "id": "path-13",
+                          "d": "M92 115 L84 127 Q89 130.5 96 127 Z M155.5 107 L151 122 Q157 125 162.5 120 Z M114 155 Q120.5 168 127 155 Z",
+                          "fill": "#03070c",
+                          "stroke": "none"
+                        },
+                        {
+                          "type": "group",
+                          "id": "group-19",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "path-14",
+                              "d": "M23 91 Q21.7 110.1 43 116 Q28.3 104.9 23 91 Z"
+                            },
+                            {
+                              "type": "path",
+                              "id": "path-15",
+                              "d": "M104 38 Q130.7 43.3 141 83 Q124.3 48.7 104 38 Z"
+                            },
+                            {
+                              "type": "path",
+                              "id": "path-16",
+                              "d": "M140 83 Q157 46.6 190 46 Q162 53.4 140 83 Z"
+                            },
+                            {
+                              "type": "path",
+                              "id": "path-17",
+                              "d": "M190 46 Q189.9 69.6 173 88 Q182.1 66.4 190 46 Z"
+                            },
+                            {
+                              "type": "path",
+                              "id": "path-18",
+                              "d": "M185 96 Q200.5 84.9 219 88 Q202.5 93.1 185 96 Z"
+                            }
+                          ],
+                          "fill": "#0890a1",
+                          "stroke": "#0890a1",
+                          "strokeWidth": 1.4
+                        }
+                      ],
+                      "fill": "#00d2e5",
+                      "stroke": "#03070c",
+                      "strokeWidth": 12,
+                      "paintOrder": "stroke"
+                    }
+                  ],
+                  "linecap": "round",
+                  "linejoin": "round",
+                  "translate": [
+                    -1,
+                    -2.5
+                  ]
+                }
+              ]
+            }
+          ],
+          "scale": 3.4,
+          "origin": [
+            0,
+            0
+          ]
+        }
+      ],
+      "translate": [
+        90.40000000000003,
+        199
+      ]
+    }
+  ],
+  "clips": [],
+  "gradients": [
+    {
+      "id": "cap-shine-l",
+      "type": "linear",
+      "from": [
+        0.9,
+        0
+      ],
+      "to": [
+        0.3,
+        1
+      ],
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#ffffff"
+        },
+        {
+          "offset": 0.66,
+          "color": "#ffffff"
+        },
+        {
+          "offset": 0.76,
+          "color": "#22e2ee"
+        }
+      ]
+    },
+    {
+      "id": "cap-shine-r",
+      "type": "linear",
+      "from": [
+        0.1,
+        0
+      ],
+      "to": [
+        0.7,
+        1
+      ],
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#ffffff"
+        },
+        {
+          "offset": 0.66,
+          "color": "#ffffff"
+        },
+        {
+          "offset": 0.76,
+          "color": "#22e2ee"
+        }
+      ]
+    }
+  ]
+}

@@ -137,7 +137,7 @@ Asked: use `kaankiziltug/logo-design-skill` (MIT) to improve how application ico
 
 ### Icons of NetsuRush and NetsuBoard (2026-10-28)
 
-- The mascot is placed whole, never redrawn. Two passes that rebuilt it in icon shapes lost its likeness. The format has no blur, so these two icons are not `.nicon.json` files: `server/scripts/appIcons.mjs` writes them as SVG in `mascot/`.
+- The mascot is placed whole, never redrawn. Two passes that rebuilt it in icon shapes lost its likeness. `server/scripts/appIcons.mjs` writes these icons as SVG in `mascot/`. Since 2026-12-11 they are also icons of the app (`netsuicon-app`, `netsurush-app`, `netsuboard-app`), brought in with `import_svg`: see below.
 - Same head, same size, same place in both (scale 3.4). Each app owns a symbol and a colour behind it, running to the edges: a black and yellow film strip for NetsuRush, a pink and a coral polaroid tied by a yellow thread for NetsuBoard. Warm colours because they oppose the cyan hair.
 - Transparent, no background square. Installed with `tauri icon` in `src-tauri/icons/` of each app.
 - Judged in the real Windows taskbar, with the `netsu-taskbar-preview` skill (NetsuSkills), by the maintainer.
@@ -271,6 +271,14 @@ Four flaws found along the way, fixed:
 - Not done: the download was not clicked through to a saved file (the browser pane saves nowhere this run can see).
 - The sixteen example icons (`courrier`, `meteo`) were animated again by an agent following the current `netsu-icon-motion`, both manners, hover and press: the bin's sheet slips under its lid, the heart fills from its tip, the sun's rays are eight parts, the padlock has an `off` in both manners. Their drawing checks found nothing to fix, before and after. Two departures are kept on purpose: the full heart grows from scale 0.1–0.15 (the pack stops at 0.7–0.85), and the hover of `settings` turns 45° (one tooth of eight) where the pack stops at 30°. Judged on still frames and on paused frames of the README pictures; not watched in motion by a person yet.
 - README rewritten with `netsu-readme`: 1,625 words, from 2,800. New pictures: the modes of a button, icons of four real packs, the project's icon as each platform cuts it.
+
+### Blur, clips and the Netsu app icons (2026-12-11)
+
+- Asked: show the icons of the Netsu apps in the app, in place of the old play button and star. Their SVG uses a blur for the glow, a clip path and `<use>`, which the format could not hold.
+- The format gains three optional fields on a node: `blur` (a Gaussian blur, radius in view box units), `clip` (path data in the node's own units) and `paintOrder` (`"stroke"`: the stroke under the fill). The still SVG, the animated SVG and the React component write them; the React component also carries the gradients now, which it did not before. The Compose output was not changed: it draws without them.
+- `import_svg` reads gradients drawn on the shape's box, a filter that is one blur, a clip path that is one path, `<use>` (the element keeps its own paint, the `<use>` gives the rest, as in SVG) and `<symbol>` at its own size. A `<use>` of nothing or of itself is left out and named.
+- Measured: the three SVGs of `mascot/` imported with nothing left out, drawn by resvg at 384 px: 0 pixels apart from the original out of 147,456 (threshold 24 of 255). Seen in the app: `netsurush-app` on the stage and in the list, glow included.
+- Not verified: the React component of an icon with a blur mounted in a page; other SVGs with filters than these three.
 
 ## 4. Written but not verified
 

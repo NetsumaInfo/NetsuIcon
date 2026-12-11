@@ -32,7 +32,7 @@ server/src/    # store.ts and library.ts (only code that touches the disk), tool
                # pictures.ts (resvg), reply.ts (what a tool answers), guide.ts (what the agent is told), main.ts (HTTP)
 server/scripts/  # appIcons.mjs (the SVG icons of NetsuRush and NetsuBoard), seed.ts (two example icons), mcp.ts (one tool call from a shell), agent.ts (their client), readme.ts (the pictures of the README), library.ts (downloads the logo library)
 app/src/       # components/ (Header, IconList, Stage, PackSheet, IconPanel, PackPanel, and the small ones they share), lib/ (useIcons, events, picked, reactions), locales/ (fr is the source, en)
-icons/         # <name>.nicon.json, one per icon; <pack>/pack.json and the icons of that pack. meteo and courrier are the examples; netsuicon is the icon of the project
+icons/         # <name>.nicon.json, one per icon; <pack>/pack.json and the icons of that pack. meteo and courrier are the examples; netsuicon-app, netsurush-app and netsuboard-app are the icons of the Netsu apps, imported from `mascot/`
 skills/        # netsu-icon-draw (drawing), netsu-icon-motion (animating), netsu-app-icon (designing an application icon). Written for an agent that has only its folder and the guide
 .claude-plugin/  # the plugin: these skills and the server of .mcp.json
 library/       # git-ignored: the logo library, downloaded by `pnpm --filter @netsuicon/server library`
