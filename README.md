@@ -68,7 +68,7 @@ An **action** plays and comes back to rest: send, delete. A **switch** turns on,
 
 ### One button, several modes
 
-<img src="docs/images/variants.svg" width="568" alt="The send-to-timeline button of NetsuRush, eight times: the same clip above a track at rest, and on each press it lands its own way: in between, at the playhead, in place of another, pushing the rest, above, after the last one, or fitted to a gap">
+<img src="docs/images/variants.svg" width="568" alt="The send-to-timeline button of NetsuRush, eight times: the same clip above a track at rest, and on each press it lands its own way: in between, at the playhead, in place of another, with the rest pushed along, above, after the last one, or fitted to a gap">
 
 One icon can do a different thing according to the action it is given. The **send to timeline** button of NetsuRush is one icon at rest; pressed to insert, the clip slides in between the others; to overwrite, it drops at the playhead; to the end, it lands after the last clip; and so on for its seven modes. Each mode is an icon of its own, marked as a `variant` of the button (`{"of": "cut-send-timeline", "mode": "insert"}`). The app shows the modes of a button side by side on the stage, and your app swaps the icon when the action changes.
 
