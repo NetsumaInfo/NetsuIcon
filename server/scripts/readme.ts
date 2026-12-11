@@ -105,10 +105,15 @@ const FIGURES: Record<string, { cells: Cell[]; columns: number }> = {
       { pack: 'meteo', icon: 'rain', caption: 'expressive', show: { manner: 'expressive' } },
     ],
   },
-  // One button of NetsuBoard in its three loop modes: the press differs with the mode.
+  // The "send to timeline" button of NetsuRush, then each of its modes: the press shows what the mode does.
   variants: {
-    columns: 3,
-    cells: ['loop', 'once', 'pingpong'].map((mode) => ({ pack: 'netsuboard', icon: `seq-loop-mode-${mode}`, caption: mode })),
+    columns: 4,
+    cells: ['', 'insert', 'overwrite', 'replace', 'ripple-overwrite', 'above', 'end', 'fit'].map((mode) => ({
+      pack: 'netsurush',
+      icon: mode === '' ? 'cut-send-timeline' : `cut-send-timeline-${mode}`,
+      caption: mode === '' ? 'default' : mode,
+      show: { manner: 'expressive' as const },
+    })),
   },
   // Icons of four real applications, each pack with its own style.
   apps: {
