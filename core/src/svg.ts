@@ -53,6 +53,7 @@ export function paint(style: Style, prefix: string): Attr[] {
     ['stroke-linecap', style.linecap],
     ['stroke-linejoin', style.linejoin],
     ['fill-rule', style.fillRule],
+    ['paint-order', style.paintOrder],
   ];
 }
 
@@ -124,10 +125,33 @@ function stillDash(node: IconNode): Attr[] {
   ];
 }
 
-function gradients(doc: IconDoc, prefix: string): string {
-  const list = doc.gradients ?? [];
-  if (list.length === 0) return '';
-  const body = list.map((g) => {
+/** The blur and the clip of a node point at its own filter and clip path. */
+export function effects(node: IconNode, prefix: string): Attr[] {
+  return [
+    ['filter', node.blur === undefined ? undefined : `url(#${prefix}blur-${node.id})`],
+    ['clip-path', node.clip === undefined ? undefined : `url(#${prefix}clip-${node.id})`],
+  ];
+}
+
+function nodeDefs(nodes: IconNode[], prefix: string): string[] {
+  return nodes.flatMap((node) => {
+    if (node.hidden) return [];
+    const own: string[] = [];
+    // A wide region: a blur spreads past the shape, and a glow is wider than it.
+    if (node.blur !== undefined) own.push(`<filter id="${prefix}blur-${node.id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${num(node.blur)}"/></filter>`);
+    if (node.clip !== undefined) own.push(`<clipPath id="${prefix}clip-${node.id}"><path d="${esc(node.clip)}"/></clipPath>`);
+    return node.type === 'group' ? [...own, ...nodeDefs(node.children, prefix)] : own;
+  });
+}
+
+/** What the shapes refer to: gradients, blurs, clips. Empty when they refer to nothing. */
+export function defs(doc: IconDoc, prefix: string): string {
+  const body = [...gradients(doc, prefix), ...nodeDefs(doc.nodes, prefix)];
+  return body.length === 0 ? '' : `<defs>${body.join('')}</defs>`;
+}
+
+function gradients(doc: IconDoc, prefix: string): string[] {
+  return (doc.gradients ?? []).map((g) => {
     const stops = g.stops
       .map((s) => `<stop${attrs([['offset', s.offset], ['stop-color', s.color], ['stop-opacity', s.opacity]])}/>`)
       .join('');
@@ -139,7 +163,6 @@ function gradients(doc: IconDoc, prefix: string): string {
     const [x2, y2] = g.to ?? [0, 1];
     return `<linearGradient${attrs([['id', prefix + g.id], ['x1', x1], ['y1', y1], ['x2', x2], ['y2', y2]])}>${stops}</linearGradient>`;
   });
-  return `<defs>${body.join('')}</defs>`;
 }
 
 export interface RenderHooks {
@@ -155,7 +178,7 @@ export interface RenderHooks {
 export function render(doc: IconDoc, hooks: RenderHooks): string {
   const one = (node: IconNode): string => {
     if (node.hidden) return '';
-    const head = attrs([...geometry(node), ...paint(node, hooks.prefix), ['opacity', node.opacity], ...hooks.node(node)]);
+    const head = attrs([...geometry(node), ...paint(node, hooks.prefix), ['opacity', node.opacity], ...effects(node, hooks.prefix), ...hooks.node(node)]);
     if (node.type === 'group') return `<g${head}>${node.children.map(one).join('')}</g>`;
     return `<${tagOf(node)}${head}/>`;
   };
@@ -167,7 +190,7 @@ export function render(doc: IconDoc, hooks: RenderHooks): string {
     ...paint(doc.defaults ?? {}, hooks.prefix),
     ...(hooks.root ?? []),
   ]);
-  return `<svg${root}>${hooks.head ?? ''}${gradients(doc, hooks.prefix)}${doc.nodes.map(one).join('')}</svg>`;
+  return `<svg${root}>${hooks.head ?? ''}${defs(doc, hooks.prefix)}${doc.nodes.map(one).join('')}</svg>`;
 }
 
 /** A still SVG of the document as it is, with no animation: what a rasteriser or a thumbnail needs. */

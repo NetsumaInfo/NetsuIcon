@@ -1,7 +1,7 @@
 import { forManner, withOff } from './clips';
 import { bezierOf } from './ease';
 import { paddedKeys } from './keys';
-import { geometry, num, originOf, paint, slug, tagOf, transformAttr, type Attr } from './svg';
+import { defs, effects, geometry, num, originOf, paint, slug, tagOf, transformAttr, type Attr } from './svg';
 import { IconError, type Clip, type Ease, type IconDoc, type IconNode, type Manner, type Pair, type Track } from './types';
 
 const CAMEL: Record<string, string> = {
@@ -9,6 +9,8 @@ const CAMEL: Record<string, string> = {
   'stroke-linecap': 'strokeLinecap',
   'stroke-linejoin': 'strokeLinejoin',
   'fill-rule': 'fillRule',
+  'paint-order': 'paintOrder',
+  'clip-path': 'clipPath',
 };
 
 const MOTION_EASE: Record<string, string> = {
@@ -127,7 +129,7 @@ function nodeJsx(doc: IconDoc, node: IconNode, clips: Clip[], prefix: string, de
   const pad = '  '.repeat(depth);
   const moving = clips.some((clip) => clip.tracks.some((track) => track.node === node.id));
   const tag = moving ? `motion.${tagOf(node)}` : tagOf(node);
-  let head = jsxAttrs([...geometry(node), ...paint(node, prefix), ['opacity', moving ? undefined : node.opacity]]);
+  let head = jsxAttrs([...geometry(node), ...paint(node, prefix), ['opacity', moving ? undefined : node.opacity], ...effects(node, prefix)]);
   if (moving) {
     const [ox, oy] = originOf(doc, node);
     head += ` variants={${variants(node, clips)}}`;
@@ -185,6 +187,9 @@ export function exportReact(source: IconDoc, clipId?: string, manner: Manner = '
   const stateful = state !== '';
   const body = doc.nodes.map((node) => nodeJsx(doc, node, clips, prefix, 2)).join('');
   const defaults = jsxAttrs(paint(doc.defaults ?? {}, prefix));
+  const shared = defs(doc, prefix);
+  // Gradients, blurs and clips as plain markup: React would need each of their attributes renamed.
+  const head = shared === '' ? '' : `      <defs dangerouslySetInnerHTML={{ __html: ${JSON.stringify(shared.slice('<defs>'.length, -'</defs>'.length))} }} />\n`;
   return `'use client';
 
 import { motion } from 'motion/react';
@@ -203,7 +208,7 @@ ${state}  return (
       height={size}
       className={className}${defaults ? `\n     ${defaults}` : ''}${props}
     >
-${body}    </motion.svg>
+${head}${body}    </motion.svg>
   );
 }
 `;

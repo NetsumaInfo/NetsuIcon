@@ -62,7 +62,7 @@ describe('importSvg', () => {
     const svg = '<svg viewBox="0 0 24 24"><defs><linearGradient id="g"/></defs><text>Hi</text><circle cx="12" cy="12" r="9" fill-opacity="0.5"/></svg>';
     const { doc, dropped } = importSvg(svg, { name: 'x' });
     expect(doc.nodes).toHaveLength(1);
-    expect(dropped).toEqual(['<defs> is not an icon shape: left out', '<text> is not an icon shape: left out', '<circle id="circle">: fill-opacity is not read']);
+    expect(dropped).toEqual(['<text> is not an icon shape: left out', '<circle id="circle">: fill-opacity is not read']);
   });
 
   it('refuses a document type, a skew, a broken file and an empty one', () => {

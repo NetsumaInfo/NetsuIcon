@@ -1,5 +1,6 @@
+import { blurOf, byId, clipOf, gradientOf, hrefOf, refOf } from './importDefs';
 import { num } from './svg';
-import { IconError, type IconDoc, type IconNode, type Mode, type Pair, type Style } from './types';
+import { IconError, type Gradient, type IconDoc, type IconNode, type Mode, type Pair, type Style } from './types';
 import { validate } from './validate';
 import { parseXml, type XmlElement } from './xml';
 
@@ -21,7 +22,9 @@ export interface Imported {
   dropped: string[];
 }
 
-const SKIPPED = new Set(['title', 'desc', 'metadata']);
+const SKIPPED = new Set(['title', 'desc', 'metadata', 'style']);
+/** Drawn only where a shape points at them. */
+const DEFINITIONS = new Set(['defs', 'symbol', 'clipPath', 'filter', 'linearGradient', 'radialGradient']);
 const PAINT_ATTRS: Record<string, keyof Style | 'opacity'> = {
   fill: 'fill',
   stroke: 'stroke',
@@ -43,7 +46,15 @@ interface Context {
   ids: Set<string>;
   dropped: string[];
   palette: Record<string, string>;
+  /** The elements of the SVG by their id. */
+  defs: Map<string, XmlElement>;
+  /** The gradients brought in, by their id in the SVG. */
+  gradients: Map<string, Gradient>;
+  /** The `<use>` being followed, so that one drawing itself is refused. */
+  using: string[];
 }
+
+type Painted = Style & Pick<IconNode, 'opacity' | 'blur' | 'clip'>;
 
 function fail(message: string): never {
   throw new IconError('bad_svg', message);
@@ -67,34 +78,70 @@ function number(value: string | undefined, what: string): number | undefined {
   return parsed;
 }
 
-function colourOf(value: string, ctx: Context): string {
+/** An id the document accepts, made from the SVG's own, not yet in `taken`. */
+function fresh(own: string | undefined, fallback: string, taken: Set<string>): string {
+  const base = (own ?? '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^[^a-z]+|-+$/g, '') || fallback;
+  let id = base;
+  for (let n = 2; taken.has(id); n += 1) id = `${base}-${n}`;
+  taken.add(id);
+  return id;
+}
+
+/** A gradient the paint points at, brought in once. Undefined when it cannot be. */
+function gradientRef(ref: string, ctx: Context): string | undefined {
+  const known = ctx.gradients.get(ref);
+  if (known) return `url(#${known.id})`;
+  const element = ctx.defs.get(ref);
+  if (!element || (element.tag !== 'linearGradient' && element.tag !== 'radialGradient')) return undefined;
+  const taken = new Set([...ctx.gradients.values()].map((g) => g.id));
+  const gradient = gradientOf(element, fresh(ref, 'gradient', taken));
+  if (gradient) ctx.gradients.set(ref, gradient);
+  return gradient && `url(#${gradient.id})`;
+}
+
+function colourOf(value: string, ctx: Context, where: string): string | undefined {
+  const ref = refOf(value);
+  if (ref !== undefined) {
+    const url = gradientRef(ref, ctx);
+    if (!url) ctx.dropped.push(`${where}: the paint "${value}" cannot be read: drawn without it`);
+    return url;
+  }
   const name = Object.keys(ctx.palette).find((key) => ctx.palette[key]!.toLowerCase() === value.toLowerCase());
   return name === undefined ? value : `$${name}`;
 }
 
-function paintOf(attrs: Record<string, string>, ctx: Context, where: string): Style & { opacity?: number } {
+/** A blur or a clip the element points at: what it holds, or the line saying it was left out. */
+function effectOf(attrs: Record<string, string>, attr: 'filter' | 'clip-path', ctx: Context, where: string): number | string | undefined {
+  const value = attrs[attr];
+  if (value === undefined || value === 'none') return undefined;
+  const element = ctx.defs.get(refOf(value) ?? '');
+  const held = element?.tag === 'filter' && attr === 'filter' ? blurOf(element) : element?.tag === 'clipPath' && attr === 'clip-path' ? clipOf(element) : undefined;
+  if (held === undefined) ctx.dropped.push(`${where}: ${attr} "${value}" is not read; only a plain blur and a one-path clip are`);
+  return held;
+}
+
+function paintOf(attrs: Record<string, string>, ctx: Context, where: string): Painted {
   const out: Record<string, unknown> = {};
   for (const [attr, field] of Object.entries(PAINT_ATTRS)) {
     const value = attrs[attr];
     if (value === undefined) continue;
     if (field === 'strokeWidth' || field === 'opacity') out[field] = number(value, `${where} ${attr}`);
-    else if (field === 'fill' || field === 'stroke') out[field] = colourOf(value, ctx);
+    else if (field === 'fill' || field === 'stroke') out[field] = colourOf(value, ctx, where);
     else out[field] = value;
   }
-  for (const attr of ['fill-opacity', 'stroke-opacity', 'stroke-dasharray', 'clip-path', 'mask', 'filter']) {
+  if (attrs['paint-order']?.trim().startsWith('stroke')) out.paintOrder = 'stroke';
+  out.blur = effectOf(attrs, 'filter', ctx, where);
+  out.clip = effectOf(attrs, 'clip-path', ctx, where);
+  for (const attr of ['fill-opacity', 'stroke-opacity', 'stroke-dasharray', 'mask']) {
     if (attrs[attr] !== undefined) ctx.dropped.push(`${where}: ${attr} is not read`);
   }
-  return out as Style & { opacity?: number };
+  for (const key of Object.keys(out)) if (out[key] === undefined) delete out[key];
+  return out as Painted;
 }
 
 /** An id the document accepts and has not used yet: the SVG's own when it can be made one, else the tag and a number. */
 function idOf(element: XmlElement, ctx: Context): string {
-  const own = (element.attrs.id ?? '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^[^a-z]+|-+$/g, '');
-  const base = own || (element.tag === 'g' ? 'group' : element.tag);
-  let id = base;
-  for (let n = 2; ctx.ids.has(id); n += 1) id = `${base}-${n}`;
-  ctx.ids.add(id);
-  return id;
+  return fresh(element.attrs.id, element.tag === 'g' || element.tag === 'use' ? 'group' : element.tag, ctx.ids);
 }
 
 type Step = Pick<IconNode, 'translate' | 'rotate' | 'scale' | 'origin'>;
@@ -128,8 +175,26 @@ function shapeOf(element: XmlElement, attrs: Record<string, string>, id: string)
   return node as unknown as IconNode;
 }
 
-function nodeOf(element: XmlElement, ctx: Context): IconNode[] {
-  if (SKIPPED.has(element.tag)) return [];
+/**
+ * What a `<use>` draws, as the children of a group: the element it points at, or the content of a symbol. The
+ * element keeps its own paint; what the `<use>` sets reaches it through the group, as in SVG.
+ */
+function usedOf(element: XmlElement, ctx: Context): IconNode[] | undefined {
+  const ref = hrefOf(element);
+  const target = ref === undefined ? undefined : ctx.defs.get(ref);
+  if (!target || ctx.using.includes(ref!)) return undefined;
+  const box = (target.attrs.viewBox ?? '').trim().split(/[\s,]+/).map(Number);
+  const [w, h] = [element.attrs.width, element.attrs.height].map((value) => (value === undefined ? undefined : Number(value)));
+  if (target.tag === 'symbol' && box.length === 4 && ((w !== undefined && w !== box[2]) || (h !== undefined && h !== box[3]) || box[0] !== 0 || box[1] !== 0)) return undefined;
+  ctx.using.push(ref!);
+  const drawn = target.tag === 'symbol' ? target.children.flatMap((child) => nodeOf(child, ctx)) : nodeOf({ ...target, attrs: { ...target.attrs } }, ctx, true);
+  ctx.using.pop();
+  return drawn;
+}
+
+function nodeOf(element: XmlElement, ctx: Context, used = false): IconNode[] {
+  if (SKIPPED.has(element.tag) || (DEFINITIONS.has(element.tag) && !used)) return [];
+  if (element.tag === 'use') return useOf(element, ctx);
   const isShape = element.tag in GEOMETRY || element.tag === 'polyline' || element.tag === 'polygon';
   if (!isShape && element.tag !== 'g') {
     ctx.dropped.push(`<${element.tag}> is not an icon shape: left out`);
@@ -142,10 +207,27 @@ function nodeOf(element: XmlElement, ctx: Context): IconNode[] {
   const node: IconNode =
     element.tag === 'g' ? { type: 'group', id, children: element.children.flatMap((child) => nodeOf(child, ctx)) } : shapeOf(element, attrs, id);
   Object.assign(node, own);
-  const moves = steps(attrs.transform, `<${element.tag} id="${id}">`);
-  if (moves.length === 0) return [node];
-  if (moves.length === 1) return [Object.assign(node, moves[0])];
-  // Several moves: one group each, the first outermost, as SVG applies them.
+  return placed(node, steps(attrs.transform, `<${element.tag} id="${id}">`), ctx);
+}
+
+function useOf(element: XmlElement, ctx: Context): IconNode[] {
+  const children = usedOf(element, ctx);
+  if (!children) {
+    ctx.dropped.push(`<use href="${element.attrs.href ?? element.attrs['xlink:href'] ?? ''}"> points at nothing that can be drawn: left out`);
+    return [];
+  }
+  const attrs = declared(element);
+  const [x, y] = [number(attrs.x, '<use> x') ?? 0, number(attrs.y, '<use> y') ?? 0];
+  // The `x` and `y` of a `<use>` move what it draws after its own transform.
+  const transform = x === 0 && y === 0 ? attrs.transform : `${attrs.transform ?? ''} translate(${x} ${y})`;
+  const id = idOf({ tag: 'use', attrs: {}, children: [] }, ctx);
+  const where = `<use id="${id}">`;
+  return placed({ type: 'group', id, children, ...paintOf(attrs, ctx, where) }, steps(transform, where), ctx);
+}
+
+/** A node with the moves of its `transform`: one group each beyond the first, the first outermost, as SVG applies them. */
+function placed(node: IconNode, moves: Step[], ctx: Context): IconNode[] {
+  if (moves.length <= 1) return [Object.assign(node, moves[0] ?? {})];
   return [moves.reduceRight<IconNode>((inner, move) => ({ type: 'group', id: idOf({ tag: 'g', attrs: {}, children: [] }, ctx), children: [inner], ...move }), node)];
 }
 
@@ -159,8 +241,8 @@ function viewBoxOf(svg: XmlElement): [number, number, number, number] {
 
 /** The root's style, without what the pack already gives the same way. */
 function rootStyle(svg: XmlElement, ctx: Context, style: Style): Style | undefined {
-  const { opacity, ...own } = paintOf(declared(svg), ctx, '<svg>');
-  if (opacity !== undefined) ctx.dropped.push('<svg>: opacity is not read');
+  const { opacity, blur, clip, ...own } = paintOf(declared(svg), ctx, '<svg>');
+  if (opacity !== undefined || blur !== undefined || clip !== undefined) ctx.dropped.push('<svg>: its opacity, filter and clip are not read');
   for (const key of Object.keys(own) as (keyof Style)[]) if (own[key] === style[key]) delete own[key];
   return Object.keys(own).length > 0 ? own : undefined;
 }
@@ -173,7 +255,7 @@ export function importSvg(source: string, options: ImportOptions): Imported {
   if (source.length > 200_000) fail('The SVG is over 200 KB: an icon is far smaller.');
   const svg = parseXml(source);
   const [mx, my, w, h] = viewBoxOf(svg);
-  const ctx: Context = { ids: new Set(), dropped: [], palette: options.palette ?? {} };
+  const ctx: Context = { ids: new Set(), dropped: [], palette: options.palette ?? {}, defs: byId(svg), gradients: new Map(), using: [] };
   const side = Math.max(w, h);
   const size = options.size ?? side;
   const defaults = rootStyle(svg, ctx, options.style ?? {});
@@ -187,6 +269,7 @@ export function importSvg(source: string, options: ImportOptions): Imported {
   if (nodes.length === 0) fail('The SVG has no shape an icon can hold.');
   const doc: IconDoc = { version: 1, name: options.name, mode: options.mode ?? (size <= 64 ? 'micro' : 'app'), size, nodes, clips: [] };
   if (defaults) doc.defaults = defaults;
+  if (ctx.gradients.size > 0) doc.gradients = [...ctx.gradients.values()];
   validate(doc);
   return { doc, dropped: ctx.dropped };
 }

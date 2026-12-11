@@ -61,7 +61,7 @@ export function registerDraw(server: McpServer, store: Store): void {
     'import_svg',
     {
       description:
-        'Creates an icon from an SVG, to animate it or to draw a family beside icons that already exist: shapes, groups, paint and simple transforms. In a pack, it is fitted to the view box of the pack, what the pack already gives is left to it, and a colour of the palette is written as its $name. Answers with what it left out.',
+        'Creates an icon from an SVG, to animate it or to draw a family beside icons that already exist: shapes, groups, paint, gradients, a plain blur, a one-path clip, <use> and simple transforms. In a pack, it is fitted to the view box of the pack, what the pack already gives is left to it, and a colour of the palette is written as its $name. Answers with what it left out.',
       inputSchema: {
         name: z.string().describe('Name of the new icon: lowercase letters, digits and dashes.'),
         pack: z.string().optional().describe('The pack to put it in.'),

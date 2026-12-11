@@ -64,6 +64,13 @@ function checkNode(node: IconNode): void {
   if (node.fillRule !== undefined && node.fillRule !== 'nonzero' && node.fillRule !== 'evenodd') {
     fail('bad_node', `"fillRule" of node "${node.id}" is "nonzero" or "evenodd".`);
   }
+  if (node.paintOrder !== undefined && node.paintOrder !== 'normal' && node.paintOrder !== 'stroke') {
+    fail('bad_node', `"paintOrder" of node "${node.id}" is "normal" or "stroke".`);
+  }
+  if (node.blur !== undefined && (!isNumber(node.blur) || node.blur < 0)) fail('bad_node', `"blur" of node "${node.id}" is a radius: a number, 0 or more.`);
+  if (node.clip !== undefined && (typeof node.clip !== 'string' || node.clip.trim() === '')) {
+    fail('bad_node', `"clip" of node "${node.id}" is path data: the shape that is kept.`);
+  }
   if (node.type === 'path' && (typeof node.d !== 'string' || node.d.trim() === '')) {
     fail('bad_node', `Path "${node.id}" needs path data in "d".`);
   }

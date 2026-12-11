@@ -21,6 +21,7 @@ DOCUMENT
 - Nodes: path {d} | rect {x,y,width,height,rx?} | circle {cx,cy,r} | ellipse {cx,cy,rx,ry} | line {x1,y1,x2,y2} | group {children:[]}
 - Every node: id (lowercase, digits, dashes; unique), name?, hidden?, fill?, stroke?, strokeWidth?, linecap?, linejoin?,
   fillRule? ("evenodd": where the sub-paths of one path overlap, a hole: cut a shape out of another),
+  paintOrder? ("stroke": the stroke under the fill), blur? (radius in view box units: a glow), clip? (path data: only what is inside shows),
   opacity?, draw? (0..1: the part of the stroke drawn from its start), trim? ([from,to], each 0..1: the stretch drawn),
   translate? [x,y], rotate? (degrees), scale?, origin? [x,y].
 - rotate and scale turn around "origin" (view box units; default: the centre of the view box). Set it to the pivot.

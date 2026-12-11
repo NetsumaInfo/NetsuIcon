@@ -61,6 +61,8 @@ export interface Style {
   linejoin?: 'miter' | 'round' | 'bevel';
   /** `evenodd`: where shapes of one path overlap, a hole. The way to cut a shape out of another. */
   fillRule?: 'nonzero' | 'evenodd';
+  /** `stroke`: the stroke is painted under the fill, so only its outer half shows. */
+  paintOrder?: 'normal' | 'stroke';
 }
 
 export interface NodeBase extends Style {
@@ -78,6 +80,10 @@ export interface NodeBase extends Style {
   scale?: number;
   /** Pivot of rotate and scale, in the units of the view box. Default: its centre. */
   origin?: Pair;
+  /** A Gaussian blur of the whole node, its radius in view box units: a glow, a soft shadow. */
+  blur?: number;
+  /** Path data: only what lies inside it is painted. In the node's own units, after its moves. */
+  clip?: string;
 }
 
 export interface PathNode extends NodeBase {
